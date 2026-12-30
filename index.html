@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1f3a'/%3E%3Crect x='7' y='16' width='5' height='10' fill='%2322c55e'/%3E%3Crect x='14' y='11' width='5' height='15' fill='%2322c55e'/%3E%3Crect x='21' y='7' width='5' height='19' fill='%23f59e0b'/%3E%3C/svg%3E">
+<title>Portfolio &amp; Trustee Risk Analyst — Gauteng managing agents</title>
+<style>
+  :root{
+    --navy:#0b1f3a; --navy-2:#132c4f; --ink:#0f172a; --muted:#5b6b82; --line:#dde3ec;
+    --page:#f4f6fa; --card:#ffffff; --accent:#1d4ed8; --accent-soft:#e8eefc;
+    --good:#15803d; --good-soft:#e7f5ec; --bad:#b42318; --bad-soft:#fdecea; --warn:#a15c07; --warn-soft:#fdf3e3;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{margin:0;font-weight:650;letter-spacing:-.01em}
+  a{color:var(--accent)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
+  header.top{background:var(--navy);color:#fff;padding:26px 0 22px}
+  .top-inner{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;gap:24px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb4d4;margin-bottom:8px}
+  header.top h1{font-size:27px;line-height:1.2;color:#fff}
+  header.top .sub{color:#c2d1e6;font-size:14px;margin-top:6px;max-width:640px}
+  .top-badges{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;white-space:nowrap}
+  .badge.demo{background:#fbbf24;color:#3b2a00}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+  .asat{color:#c2d1e6;font-size:12px;text-align:right}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 0}
+  button{font:inherit;cursor:pointer}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:9px;font-weight:600;font-size:14px}
+  .btn:hover{border-color:#b9c4d6}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#1b45c0}
+  .btn.ghost{background:transparent;color:var(--navy);border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:22px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px}
+  .kpi .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  .kpi .v{font-size:22px;font-weight:700;margin-top:6px;letter-spacing:-.02em}
+  .kpi .n{font-size:12px;color:var(--muted);margin-top:3px}
+  .kpi.alert .v{color:var(--bad)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
+  .card h2{font-size:17px;margin-bottom:4px}
+  .card .lead{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+  .chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:600;color:var(--navy);max-width:100%;text-align:left}
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .answer{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .answer-head{padding:16px 18px;background:#f8fafd;border-bottom:1px solid var(--line)}
+  .answer-head .q{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+  .answer-head .h{font-size:19px;font-weight:700;margin-top:7px;line-height:1.35;letter-spacing:-.01em}
+  .answer-body{padding:18px}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  .tile{border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:#fff}
+  .tile .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+  .tile .v{font-size:19px;font-weight:700;margin-top:5px}
+  .tile.bad .v{color:var(--bad)} .tile.good .v{color:var(--good)}
+  .tile .n{font-size:12px;color:var(--muted);margin-top:2px}
+  .note{border-radius:10px;padding:12px 14px;font-size:13.5px;margin-top:14px}
+  .note.guard{background:var(--warn-soft);border:1px solid #f2ddb8;color:#5c3a05}
+  .note.action{background:var(--accent-soft);border:1px solid #cddbf8;color:#12306e}
+  .note b{font-weight:700}
+  .note .lbl{display:block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;margin-bottom:4px;opacity:.85}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;background:#fafbfd}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .neg{color:var(--bad);font-weight:650}
+  .pos{color:var(--good);font-weight:650}
+  .muted{color:var(--muted)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .chart{width:100%;min-width:560px;height:auto;display:block}
+  .chart-hint{display:none;font-size:12px;color:var(--muted);margin-top:6px}
+  @media (max-width:760px){ .chart-hint{display:block} }
+  #chartSuburb,#chartChannel,#ansChart{overflow-x:auto;overflow-y:hidden}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+  .upload-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .field{border:1px dashed #b9c4d6;border-radius:10px;padding:13px;background:#fbfcfe}
+  .field label{display:block;font-weight:700;font-size:13px;margin-bottom:3px}
+  .field .cols{font-size:11.5px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.45;margin-bottom:9px;word-break:break-word}
+  .field input[type=file]{font-size:12.5px;width:100%}
+  .field .state{font-size:12.5px;margin-top:7px}
+  .field.ok{border-color:#b7e0c4;background:#f6fdf8}
+  .field.err{border-color:#f0b8b3;background:#fdf7f7}
+  .checks{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+  .checks li{display:flex;gap:10px;font-size:13.5px;align-items:flex-start}
+  .checks .tick{flex:0 0 18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;margin-top:2px}
+  .tick.ok{background:var(--good-soft);color:var(--good)}
+  .tick.flag{background:var(--warn-soft);color:var(--warn)}
+  .tick.bad{background:var(--bad-soft);color:var(--bad)}
+  footer.foot{margin-top:26px;color:var(--muted);font-size:12.5px;line-height:1.65}
+  footer.foot h3{font-size:13px;color:var(--ink);margin:18px 0 6px}
+  footer.foot ul{margin:6px 0 0;padding-left:18px}
+  .hidden{display:none !important}
+  .scroll{overflow-x:auto}
+  @media (max-width:1000px){
+    .kpis{grid-template-columns:repeat(3,1fr)}
+    .tiles{grid-template-columns:repeat(2,1fr)}
+    .two,.upload-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    header.top h1{font-size:22px}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .tiles{grid-template-columns:1fr}
+    .top-badges{align-items:flex-start}
+    .asat{text-align:left}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div>
+      <div class="brand">NahaLabs</div>
+      <h1>Portfolio &amp; Trustee Risk Analyst</h1>
+      <div class="sub">Which desks carry the ticket backlog, which contractors bill above quote, where water and levies are leaking, and which schemes need attention before the AGM. Built from the agent's own scheme exports.</div>
+    </div>
+    <div class="top-badges">
+      <span class="badge demo" id="dataBadge"><span class="dot"></span><span id="dataBadgeText">Demo workspace · fictional data</span></span>
+      <div class="asat" id="asAt">Records to —</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <button class="btn primary" id="btnUpload">Load your own exports</button>
+    <button class="btn" id="btnSample">Back to sample data</button>
+    <span class="muted" id="sourceNote" style="font-size:13px">Showing the built-in sample: three CSV exports, six months, fictional.</span>
+  </div>
+
+  <section class="kpis" id="kpis" aria-label="Headline figures"></section>
+
+  <section class="card" id="questions">
+    <h2>Four questions this workspace answers</h2>
+    <div class="lead">Every figure below is calculated from the three exports. Nothing is estimated, allocated or guessed.</div>
+    <div class="chips" id="chips" role="group" aria-label="Questions"></div>
+    <div class="answer">
+      <div class="answer-head">
+        <div class="q" id="ansQ">Answer</div>
+        <div class="h" id="ansHead">—</div>
+      </div>
+      <div class="answer-body">
+        <div class="tiles" id="ansTiles"></div>
+        <div id="ansChart"></div>
+        <div class="chart-hint">Scroll the chart sideways to see the value labels.</div>
+        <div class="note guard" id="ansGuard"></div>
+        <div class="note action" id="ansAction"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>Tickets older than 14 days, by desk</h2>
+      <div class="lead">Open tickets only, aged from the date they were opened to the last record in the export.</div>
+      <div id="chartDesk"></div>
+      <div class="chart-hint">Scroll the chart sideways to see the value labels.</div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>Tickets older than 14 days</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>Water cost not recovered, by scheme</h2>
+      <div class="lead">Bulk water billed to the scheme against what was recovered from owners, over the period.</div>
+      <div id="chartWater"></div>
+      <div class="chart-hint">Scroll the chart sideways to see the value labels.</div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>Unrecovered water</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Portfolio desks</h2>
+    <div class="lead">Who is carrying the backlog, measured on the same rule for every desk.</div>
+    <div class="scroll"><table id="tblDesk"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Contractors</h2>
+    <div class="lead">Quoted against billed on every job that carries a quote.</div>
+    <div class="scroll"><table id="tblContractor"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Water and levies, scheme by scheme</h2>
+    <div class="lead">The twelve largest water gaps. Arrears are a levy-account balance, not cash owed to the agent.</div>
+    <div class="scroll"><table id="tblWater"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Watchlist before AGM</h2>
+    <div class="lead">Schemes carrying two or more measured flags. This is a watchlist, not a prediction.</div>
+    <div class="scroll"><table id="tblWatch"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Data checks</h2>
+    <div class="lead">What the exports do and do not support. These checks run on every load, including your own files.</div>
+    <ul class="checks" id="checks"></ul>
+  </section>
+
+  <section class="card hidden" id="uploadCard">
+    <h2>Load your own exports</h2>
+    <div class="lead">Three CSVs, same columns as the sample. Nothing leaves this browser: the files are read here and never uploaded anywhere.</div>
+    <div class="upload-grid">
+      <div class="field" id="f-schemes">
+        <label for="in-schemes">schemes_portfolio.csv</label>
+        <div class="cols">scheme_id, scheme_name, suburb, units, portfolio_manager, monthly_mgmt_fee_zar, agm_month</div>
+        <input type="file" id="in-schemes" accept=".csv,text/csv">
+        <div class="state muted">Not loaded — using sample</div>
+      </div>
+      <div class="field" id="f-tickets">
+        <label for="in-tickets">tickets_maintenance.csv</label>
+        <div class="cols">ticket_id, date_opened, scheme_id, category, contractor_used, quoted_zar, actual_billed_zar, status, days_open, sla_breached</div>
+        <input type="file" id="in-tickets" accept=".csv,text/csv">
+        <div class="state muted">Not loaded — using sample</div>
+      </div>
+      <div class="field" id="f-levies">
+        <label for="in-levies">levies_utilities.csv</label>
+        <div class="cols">record_date, scheme_id, levy_billed_zar, levy_collected_zar, arrears_60d_plus_zar, bulk_water_cost_zar, utility_recovered_zar, management_leads_source</div>
+        <input type="file" id="in-levies" accept=".csv,text/csv">
+        <div class="state muted">Not loaded — using sample</div>
+      </div>
+    </div>
+    <div class="note action" style="margin-top:16px">
+      <span class="lbl">How it reads your files</span>
+      Column names are matched loosely: spaces, capitals and underscores do not matter, and a few common aliases are accepted. A file missing a required column is rejected with the column named, rather than half-read.
+    </div>
+  </section>
+
+  <footer class="foot">
+    <h3>How the numbers are calculated</h3>
+    <ul>
+      <li>Ticket age is recalculated from the date opened to the last record in the export, not read from the days_open column, which goes stale. A closed ticket is never counted as open.</li>
+      <li>Contractor overrun is billed minus quoted on every job carrying a quote, including jobs that came in under quote, so a contractor cannot look good by cherry-picking.</li>
+      <li>The water gap is bulk water cost minus what was recovered from owners. A scheme month with no recovery figure is left out and counted in Data checks rather than treated as full recovery.</li>
+      <li>Arrears are the 60-day-plus balance on the levy account as recorded in the export, not cash owed to the managing agent.</li>
+      <li>The watchlist counts four measured flags: two or more tickets open past 14 days, 60-day arrears above R100 000, a water recovery gap above R50 000, and an AGM within three months. Two flags put a scheme on the list. No weighted score is invented.</li>
+      <li>The exports carry no owner, resident or tenant details, and nothing on this page needs them.</li>
+    </ul>
+    <h3>This is a demo workspace</h3>
+    <ul>
+      <li>The built-in sample is fictional data for one Gauteng managing agent: six months, 35 schemes across five suburbs, four portfolio desks. Names and amounts are invented to be realistic, and are labelled as such at the top of the page.</li>
+      <li>Loading your own exports replaces the sample in the browser. Nothing is uploaded, stored or sent anywhere.</li>
+    </ul>
+    <div style="margin-top:16px">NahaLabs · Portfolio &amp; Trustee Risk Analyst · built from the Gauteng Property Management build spec.</div>
+  </footer>
+</div>
+
+<script>
+"use strict";
+var SAMPLE = {
+  schemes: "scheme_id,scheme_name,suburb,units,portfolio_manager,monthly_mgmt_fee_zar,agm_month\nSCH-01,Waverley Mews BC,Sandton,280,Sipho K.,55600,February\nSCH-02,Riverside Estate HOA,Sandton,84,Sipho K.,18700,November\nSCH-03,Sunset Court HOA,Sandton,120,Sipho K.,30000,November\nSCH-04,Riverside Palms BC,Sandton,120,Thabo M.,29400,November\nSCH-05,Sunset Ridge HOA,Sandton,140,Thabo M.,28800,November\nSCH-06,Riverside Palms BC,Sandton,210,Thabo M.,40100,February\nSCH-07,Parkview Court BC,Sandton,160,Thabo M.,32000,October\nSCH-08,Sunset Court HOA,Sandton,140,Thabo M.,31700,October\nSCH-09,Highveld Palms HOA,Bryanston,60,Liezel V.,12900,February\nSCH-10,Glen Estate HOA,Bryanston,160,Liezel V.,34900,January\nSCH-11,Kloofview Gardens HOA,Bryanston,320,Thabo M.,70700,October\nSCH-12,Riverside Ridge BC,Bryanston,210,Thabo M.,50100,October\nSCH-13,Ridgeview Gardens HOA,Bryanston,210,Liezel V.,49900,October\nSCH-14,Waverley Ridge BC,Bryanston,120,Thabo M.,22300,November\nSCH-15,Ridgeview Mews BC,Centurion,240,Nadia P.,47400,October\nSCH-16,Glen Court BC,Centurion,280,Nadia P.,69500,September\nSCH-17,Parkview Estate HOA,Centurion,320,Nadia P.,75100,November\nSCH-18,Kloofview Ridge BC,Centurion,120,Nadia P.,30000,October\nSCH-19,Waverley Village BC,Centurion,280,Nadia P.,59400,November\nSCH-20,Sunset Ridge HOA,Centurion,96,Nadia P.,23400,November\nSCH-21,Oaklands Mews HOA,Centurion,140,Nadia P.,31600,October\nSCH-22,Waverley Court HOA,Centurion,140,Nadia P.,28000,February\nSCH-23,Glen Ridge HOA,Centurion,140,Nadia P.,27800,November\nSCH-24,Waverley Ridge BC,Pretoria East,48,Liezel V.,10000,September\nSCH-25,Kloofview Palms HOA,Pretoria East,72,Liezel V.,13700,January\nSCH-26,Oaklands Mews BC,Pretoria East,320,Nadia P.,65500,February\nSCH-27,Waverley Village HOA,Pretoria East,210,Nadia P.,39200,November\nSCH-28,Highveld Gardens HOA,Pretoria East,210,Nadia P.,51200,January\nSCH-29,Highveld Gardens BC,Pretoria East,96,Liezel V.,20900,September\nSCH-30,Highveld Close HOA,Pretoria East,240,Liezel V.,52900,February\nSCH-31,Oaklands Close HOA,Bedfordview,160,Sipho K.,35400,September\nSCH-32,Sunset Close BC,Bedfordview,84,Sipho K.,19400,November\nSCH-33,Highveld Mews BC,Bedfordview,180,Sipho K.,45400,October\nSCH-34,Morningside Close HOA,Bedfordview,72,Sipho K.,16500,October\nSCH-35,Glen Palms HOA,Bedfordview,96,Sipho K.,22900,October\n",
+  tickets: "ticket_id,date_opened,scheme_id,category,contractor_used,quoted_zar,actual_billed_zar,status,days_open,sla_breached\nTK-901,2026-08-16,SCH-16,Electrical,Contractor_A,54200,66500,Closed,8,False\nTK-902,2026-09-30,SCH-24,Plumbing,Contractor_B,53700,52100,Closed,19,True\nTK-903,2026-10-21,SCH-30,Levy_Query,Internal_Accounts,0,0,Closed,12,False\nTK-904,2026-12-18,SCH-19,Electrical,Contractor_C,56200,60400,Open_In_Progress,11,False\nTK-905,2026-12-19,SCH-31,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_In_Progress,10,False\nTK-906,2026-11-15,SCH-29,Levy_Query,Internal_Accounts,0,0,Open_Stalled,44,True\nTK-907,2026-11-26,SCH-07,Landscaping,Contractor_B,21700,24200,Open_Stalled,33,True\nTK-908,2026-07-05,SCH-02,Waterproofing,Contractor_D,51500,49500,Closed,3,False\nTK-909,2026-09-17,SCH-09,Landscaping,Contractor_B,51600,52500,Closed,1,False\nTK-910,2026-12-19,SCH-25,Electrical,Contractor_B,26800,24800,Closed,18,True\nTK-911,2026-09-30,SCH-12,Gate_Access,Contractor_C,7700,7400,Closed,24,True\nTK-912,2026-12-05,SCH-03,Gate_Access,Contractor_A,9300,12700,Closed,23,True\nTK-913,2026-08-29,SCH-31,Waterproofing,Contractor_D,10700,11200,Closed,13,False\nTK-914,2026-12-07,SCH-21,Plumbing,Contractor_A,8200,11300,Closed,4,False\nTK-915,2026-09-08,SCH-15,Waterproofing,Contractor_C,32200,33300,Closed,6,False\nTK-916,2026-11-21,SCH-03,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,8,False\nTK-917,2026-12-18,SCH-17,Waterproofing,Contractor_D,15500,15700,Closed,17,True\nTK-918,2026-11-10,SCH-20,Waterproofing,Contractor_C,23900,22700,Closed,22,True\nTK-919,2026-12-18,SCH-33,Landscaping,Contractor_A,22000,30100,Open_In_Progress,11,False\nTK-920,2026-10-06,SCH-20,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_Stalled,84,True\nTK-921,2026-12-27,SCH-19,Plumbing,Contractor_A,25100,36000,Open_In_Progress,2,False\nTK-922,2026-07-02,SCH-24,Levy_Query,Internal_Accounts,0,0,Closed,12,False\nTK-923,2026-10-17,SCH-03,Plumbing,Contractor_D,47400,50500,Closed,3,False\nTK-924,2026-07-13,SCH-04,Levy_Query,Internal_Accounts,0,0,Closed,21,True\nTK-925,2026-11-14,SCH-04,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,10,False\nTK-926,2026-10-15,SCH-22,Plumbing,Contractor_A,53300,64000,Closed,19,True\nTK-927,2026-09-12,SCH-20,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,23,True\nTK-928,2026-12-08,SCH-20,Levy_Query,Internal_Accounts,0,0,Open_Stalled,21,True\nTK-929,2026-09-08,SCH-11,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,8,False\nTK-930,2026-07-23,SCH-14,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,22,True\nTK-931,2026-09-17,SCH-02,Waterproofing,Contractor_A,26000,31600,Closed,10,False\nTK-932,2026-08-27,SCH-26,Waterproofing,Contractor_B,57800,58600,Closed,10,False\nTK-933,2026-10-16,SCH-14,Gate_Access,Contractor_C,40200,41800,Closed,16,True\nTK-934,2026-10-21,SCH-17,Plumbing,Contractor_C,55800,58800,Closed,4,False\nTK-935,2026-12-28,SCH-25,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_In_Progress,1,False\nTK-936,2026-11-02,SCH-24,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_Stalled,57,True\nTK-937,2026-12-02,SCH-16,Levy_Query,Internal_Accounts,0,0,Open_Stalled,27,True\nTK-938,2026-11-05,SCH-05,Plumbing,Contractor_D,12500,11800,Closed,10,False\nTK-939,2026-09-13,SCH-07,Waterproofing,Contractor_B,14100,14300,Closed,6,False\nTK-940,2026-11-19,SCH-30,Plumbing,Contractor_D,21200,23300,Closed,12,False\nTK-941,2026-07-14,SCH-21,Waterproofing,Contractor_D,42400,39600,Closed,3,False\nTK-942,2026-08-19,SCH-22,Landscaping,Contractor_C,55500,57200,Closed,14,False\nTK-943,2026-09-08,SCH-22,Levy_Query,Internal_Accounts,0,0,Open_Stalled,112,True\nTK-944,2026-11-19,SCH-26,Plumbing,Contractor_A,14100,17400,Closed,19,True\nTK-945,2026-09-25,SCH-18,Levy_Query,Internal_Accounts,0,0,Open_Stalled,95,True\nTK-946,2026-09-06,SCH-29,Electrical,Contractor_D,53900,59500,Closed,19,True\nTK-947,2026-07-18,SCH-28,Plumbing,Contractor_A,57500,76800,Closed,24,True\nTK-948,2026-07-05,SCH-26,Landscaping,Contractor_D,7700,7800,Closed,7,False\nTK-949,2026-11-27,SCH-18,Gate_Access,Contractor_B,34900,35400,Open_Stalled,32,True\nTK-950,2026-08-14,SCH-29,Plumbing,Contractor_D,53800,52900,Closed,4,False\nTK-951,2026-12-24,SCH-21,Landscaping,Contractor_A,42900,62200,Open_In_Progress,5,False\nTK-952,2026-08-29,SCH-12,Waterproofing,Contractor_B,44100,43100,Closed,20,True\nTK-953,2026-08-24,SCH-25,Gate_Access,Contractor_C,45400,50700,Closed,18,True\nTK-954,2026-09-04,SCH-32,Electrical,Contractor_B,59000,60700,Closed,13,False\nTK-955,2026-11-06,SCH-02,Landscaping,Contractor_C,24700,22900,Closed,15,True\nTK-956,2026-12-17,SCH-23,Landscaping,Contractor_D,51100,48200,Open_In_Progress,12,False\nTK-957,2026-10-08,SCH-27,Electrical,Contractor_D,35000,37000,Closed,17,True\nTK-958,2026-11-21,SCH-14,Plumbing,Contractor_A,8700,12800,Closed,20,True\nTK-959,2026-08-05,SCH-18,Gate_Access,Contractor_B,15200,15800,Closed,9,False\nTK-960,2026-12-16,SCH-20,Landscaping,Contractor_B,6800,6700,Open_In_Progress,13,False\nTK-961,2026-10-04,SCH-18,Plumbing,Contractor_A,14400,20100,Closed,5,False\nTK-962,2026-09-01,SCH-17,Gate_Access,Contractor_C,7800,8300,Closed,7,False\nTK-963,2026-07-13,SCH-06,Levy_Query,Internal_Accounts,0,0,Closed,12,False\nTK-964,2026-10-11,SCH-31,Electrical,Contractor_A,52800,74900,Open_Stalled,79,True\nTK-965,2026-07-22,SCH-29,Gate_Access,Contractor_B,26600,28900,Closed,5,False\nTK-966,2026-12-27,SCH-09,Plumbing,Contractor_D,36100,40000,Closed,19,True\nTK-967,2026-10-24,SCH-14,Landscaping,Contractor_D,22600,22300,Closed,15,True\nTK-968,2026-08-28,SCH-11,Plumbing,Contractor_C,43000,43500,Closed,9,False\nTK-969,2026-07-30,SCH-09,Gate_Access,Contractor_A,32800,46200,Closed,23,True\nTK-970,2026-12-20,SCH-17,Electrical,Contractor_B,37900,39200,Open_In_Progress,9,False\nTK-971,2026-10-14,SCH-15,Plumbing,Contractor_C,10500,9800,Closed,3,False\nTK-972,2026-11-11,SCH-01,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,7,False\nTK-973,2026-07-08,SCH-14,Levy_Query,Internal_Accounts,0,0,Closed,15,True\nTK-974,2026-07-06,SCH-24,Plumbing,Contractor_A,46300,61500,Closed,3,False\nTK-975,2026-10-22,SCH-16,Levy_Query,Internal_Accounts,0,0,Open_Stalled,68,True\nTK-976,2026-12-06,SCH-11,Levy_Query,Internal_Accounts,0,0,Closed,1,False\nTK-977,2026-09-29,SCH-08,Gate_Access,Contractor_A,43700,60300,Closed,21,True\nTK-978,2026-10-16,SCH-13,Electrical,Contractor_D,50100,46800,Open_Stalled,74,True\nTK-979,2026-07-12,SCH-20,Gate_Access,Contractor_C,12400,13000,Closed,12,False\nTK-980,2026-10-27,SCH-28,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_Stalled,63,True\nTK-981,2026-12-28,SCH-31,Plumbing,Contractor_A,31500,45100,Open_In_Progress,1,False\nTK-982,2026-07-25,SCH-08,Plumbing,Contractor_B,23700,23400,Closed,1,False\nTK-983,2026-10-05,SCH-21,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_Stalled,85,True\nTK-984,2026-09-05,SCH-12,Plumbing,Contractor_C,45900,44600,Closed,10,False\nTK-985,2026-08-31,SCH-12,Levy_Query,Internal_Accounts,0,0,Closed,15,True\nTK-986,2026-09-20,SCH-29,Waterproofing,Contractor_B,35500,39700,Closed,24,True\nTK-987,2026-12-17,SCH-18,Plumbing,Contractor_A,40300,50400,Open_In_Progress,12,False\nTK-988,2026-12-26,SCH-34,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,20,True\nTK-989,2026-10-28,SCH-03,Landscaping,Contractor_D,25000,26500,Closed,15,True\nTK-990,2026-10-31,SCH-03,Gate_Access,Contractor_B,2700,2800,Closed,21,True\nTK-991,2026-10-15,SCH-08,Plumbing,Contractor_C,48500,49700,Closed,7,False\nTK-992,2026-12-21,SCH-30,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,7,False\nTK-993,2026-11-29,SCH-04,Electrical,Contractor_C,19600,19700,Closed,19,True\nTK-994,2026-10-26,SCH-12,Gate_Access,Contractor_D,12800,12700,Closed,12,False\nTK-995,2026-10-30,SCH-33,Electrical,Contractor_C,4200,4400,Closed,8,False\nTK-996,2026-09-18,SCH-22,Electrical,Contractor_D,24900,23600,Closed,3,False\nTK-997,2026-08-13,SCH-15,Gate_Access,Contractor_B,37000,40600,Closed,4,False\nTK-998,2026-12-18,SCH-15,Landscaping,Contractor_A,6700,8400,Closed,1,False\nTK-999,2026-12-26,SCH-32,Landscaping,Contractor_B,45300,47000,Open_In_Progress,3,False\nTK-1000,2026-07-31,SCH-14,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,21,True\nTK-1001,2026-08-30,SCH-08,Levy_Query,Internal_Accounts,0,0,Closed,19,True\nTK-1002,2026-09-30,SCH-21,Gate_Access,Contractor_C,39400,43700,Closed,17,True\nTK-1003,2026-09-11,SCH-33,Electrical,Contractor_D,48300,44500,Closed,13,False\nTK-1004,2026-12-16,SCH-33,Levy_Query,Internal_Accounts,0,0,Open_In_Progress,13,False\nTK-1005,2026-08-05,SCH-24,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,17,True\nTK-1006,2026-11-24,SCH-31,Plumbing,Contractor_C,32800,34200,Closed,8,False\nTK-1007,2026-09-26,SCH-08,Electrical,Contractor_D,50200,55400,Open_Stalled,94,True\nTK-1008,2026-11-04,SCH-15,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,14,False\nTK-1009,2026-12-15,SCH-09,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,18,True\nTK-1010,2026-10-19,SCH-25,Landscaping,Contractor_A,4700,6100,Open_Stalled,71,True\nTK-1011,2026-11-02,SCH-04,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,5,False\nTK-1012,2026-10-26,SCH-01,Electrical,Contractor_C,18100,19800,Closed,15,True\nTK-1013,2026-08-21,SCH-23,Landscaping,Contractor_D,11600,12200,Closed,17,True\nTK-1014,2026-11-27,SCH-15,Plumbing,Contractor_B,39400,42800,Closed,4,False\nTK-1015,2026-09-02,SCH-14,Gate_Access,Contractor_B,13000,12000,Closed,17,True\nTK-1016,2026-11-09,SCH-10,Waterproofing,Contractor_C,19400,21700,Open_Stalled,50,True\nTK-1017,2026-08-04,SCH-27,Levy_Query,Internal_Accounts,0,0,Closed,11,False\nTK-1018,2026-12-03,SCH-07,Landscaping,Contractor_A,50500,69700,Closed,3,False\nTK-1019,2026-12-28,SCH-02,Landscaping,Contractor_D,43000,43100,Closed,1,False\nTK-1020,2026-09-29,SCH-21,Waterproofing,Contractor_C,26500,25500,Closed,12,False\nTK-1021,2026-09-07,SCH-20,Electrical,Contractor_A,19300,24400,Closed,4,False\nTK-1022,2026-12-28,SCH-18,Gate_Access,Contractor_B,46200,50100,Open_In_Progress,1,False\nTK-1023,2026-12-25,SCH-01,Gate_Access,Contractor_A,16800,19900,Open_In_Progress,4,False\nTK-1024,2026-12-20,SCH-30,Electrical,Contractor_A,55700,77700,Open_In_Progress,9,False\nTK-1025,2026-10-03,SCH-02,Levy_Query,Internal_Accounts,0,0,Closed,14,False\nTK-1026,2026-12-21,SCH-19,Landscaping,Contractor_C,52100,54700,Open_In_Progress,8,False\nTK-1027,2026-09-06,SCH-30,Landscaping,Contractor_B,35900,35000,Closed,2,False\nTK-1028,2026-07-01,SCH-24,Electrical,Contractor_C,45600,42100,Closed,24,True\nTK-1029,2026-07-12,SCH-10,Levy_Query,Internal_Accounts,0,0,Closed,12,False\nTK-1030,2026-11-06,SCH-10,Levy_Query,Internal_Accounts,0,0,Closed,13,False\nTK-1031,2026-10-12,SCH-22,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_Stalled,78,True\nTK-1032,2026-12-23,SCH-07,Levy_Query,Internal_Accounts,0,0,Open_In_Progress,6,False\nTK-1033,2026-10-19,SCH-24,Electrical,Contractor_B,44100,49100,Closed,25,True\nTK-1034,2026-10-04,SCH-17,Levy_Query,Internal_Accounts,0,0,Open_Stalled,86,True\nTK-1035,2026-07-10,SCH-10,Landscaping,Contractor_A,60000,75600,Closed,21,True\nTK-1036,2026-11-26,SCH-11,Waterproofing,Contractor_C,10500,10700,Closed,20,True\nTK-1037,2026-11-16,SCH-04,Waterproofing,Contractor_C,35700,36800,Closed,11,False\nTK-1038,2026-11-08,SCH-03,Electrical,Contractor_B,27100,26500,Closed,10,False\nTK-1039,2026-09-20,SCH-21,Landscaping,Contractor_A,51200,70200,Closed,5,False\nTK-1040,2026-11-18,SCH-11,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,5,False\nTK-1041,2026-11-27,SCH-12,Levy_Query,Internal_Accounts,0,0,Closed,15,True\nTK-1042,2026-11-18,SCH-23,Landscaping,Contractor_B,51700,48400,Closed,8,False\nTK-1043,2026-12-17,SCH-02,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_In_Progress,12,False\nTK-1044,2026-12-15,SCH-07,Gate_Access,Contractor_D,11000,10500,Closed,22,True\nTK-1045,2026-12-20,SCH-14,Levy_Query,Internal_Accounts,0,0,Closed,18,True\nTK-1046,2026-10-04,SCH-23,Levy_Query,Internal_Accounts,0,0,Open_Stalled,86,True\nTK-1047,2026-07-25,SCH-19,Waterproofing,Contractor_A,10300,14200,Closed,14,False\nTK-1048,2026-08-11,SCH-13,Waterproofing,Contractor_A,17300,23600,Closed,2,False\nTK-1049,2026-09-01,SCH-12,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,20,True\nTK-1050,2026-11-25,SCH-34,Levy_Query,Internal_Accounts,0,0,Closed,20,True\nTK-1051,2026-07-20,SCH-34,Gate_Access,Contractor_B,4900,5000,Closed,16,True\nTK-1052,2026-11-05,SCH-15,Landscaping,Contractor_B,59800,55800,Closed,24,True\nTK-1053,2026-09-09,SCH-04,Plumbing,Contractor_A,32600,42400,Closed,14,False\nTK-1054,2026-09-21,SCH-05,Electrical,Contractor_D,43600,48100,Closed,19,True\nTK-1055,2026-07-19,SCH-28,Electrical,Contractor_D,43600,44500,Closed,3,False\nTK-1056,2026-07-11,SCH-32,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,5,False\nTK-1057,2026-08-16,SCH-13,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,8,False\nTK-1058,2026-07-04,SCH-34,Gate_Access,Contractor_D,58800,55500,Closed,21,True\nTK-1059,2026-09-29,SCH-18,Electrical,Contractor_C,50300,51700,Closed,1,False\nTK-1060,2026-08-27,SCH-06,Gate_Access,Contractor_B,15600,15700,Closed,14,False\nTK-1061,2026-12-18,SCH-30,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_In_Progress,11,False\nTK-1062,2026-10-13,SCH-18,Plumbing,Contractor_D,58300,62400,Closed,4,False\nTK-1063,2026-12-19,SCH-33,Gate_Access,Contractor_A,25000,35200,Open_In_Progress,10,False\nTK-1064,2026-12-26,SCH-07,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_In_Progress,3,False\nTK-1065,2026-11-11,SCH-22,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,8,False\nTK-1066,2026-11-17,SCH-26,Plumbing,Contractor_B,13500,13200,Closed,4,False\nTK-1067,2026-12-25,SCH-01,Landscaping,Contractor_D,36500,36500,Open_In_Progress,4,False\nTK-1068,2026-08-14,SCH-05,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,16,True\nTK-1069,2026-08-03,SCH-30,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,13,False\nTK-1070,2026-08-14,SCH-24,Waterproofing,Contractor_A,19000,26900,Closed,10,False\nTK-1071,2026-12-08,SCH-04,Levy_Query,Internal_Accounts,0,0,Closed,19,True\nTK-1072,2026-10-30,SCH-30,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,23,True\nTK-1073,2026-07-24,SCH-12,Electrical,Contractor_B,2700,2600,Closed,3,False\nTK-1074,2026-12-17,SCH-19,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_In_Progress,12,False\nTK-1075,2026-07-27,SCH-04,Waterproofing,Contractor_C,7300,7300,Closed,24,True\nTK-1076,2026-11-11,SCH-23,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,4,False\nTK-1077,2026-10-21,SCH-26,Plumbing,Contractor_C,28500,29200,Closed,21,True\nTK-1078,2026-07-06,SCH-13,Levy_Query,Internal_Accounts,0,0,Closed,3,False\nTK-1079,2026-09-24,SCH-35,Landscaping,Contractor_B,50200,53200,Closed,8,False\nTK-1080,2026-10-15,SCH-27,Landscaping,Contractor_B,22400,24500,Closed,20,True\nTK-1081,2026-12-19,SCH-14,Landscaping,Contractor_D,54600,57400,Open_In_Progress,10,False\nTK-1082,2026-12-20,SCH-02,Plumbing,Contractor_D,29900,30900,Open_In_Progress,9,False\nTK-1083,2026-12-22,SCH-35,Levy_Query,Internal_Accounts,0,0,Open_In_Progress,7,False\nTK-1084,2026-10-10,SCH-31,Waterproofing,Contractor_D,57000,59500,Closed,21,True\nTK-1085,2026-08-01,SCH-23,Plumbing,Contractor_A,38000,45100,Closed,13,False\nTK-1086,2026-09-23,SCH-32,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,12,False\nTK-1087,2026-11-12,SCH-09,Electrical,Contractor_C,47500,43800,Closed,12,False\nTK-1088,2026-08-20,SCH-14,Waterproofing,Contractor_B,23800,21900,Closed,13,False\nTK-1089,2026-08-29,SCH-14,Waterproofing,Contractor_D,50200,53400,Closed,6,False\nTK-1090,2026-10-17,SCH-25,Gate_Access,Contractor_B,26600,26500,Closed,24,True\nTK-1091,2026-12-16,SCH-12,Levy_Query,Internal_Accounts,0,0,Open_In_Progress,13,False\nTK-1092,2026-07-11,SCH-20,Gate_Access,Contractor_D,36100,36300,Closed,2,False\nTK-1093,2026-10-09,SCH-15,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_Stalled,81,True\nTK-1094,2026-09-30,SCH-12,Gate_Access,Contractor_A,32100,42400,Open_Stalled,90,True\nTK-1095,2026-09-03,SCH-26,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_Stalled,117,True\nTK-1096,2026-09-24,SCH-27,Levy_Query,Internal_Accounts,0,0,Open_Stalled,96,True\nTK-1097,2026-11-16,SCH-22,Electrical,Contractor_D,8700,8200,Closed,2,False\nTK-1098,2026-12-26,SCH-22,Waterproofing,Contractor_A,38900,50100,Open_In_Progress,3,False\nTK-1099,2026-10-07,SCH-14,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,1,False\nTK-1100,2026-10-12,SCH-06,Levy_Query,Internal_Accounts,0,0,Open_Stalled,78,True\nTK-1101,2026-08-18,SCH-09,Gate_Access,Contractor_B,46400,47600,Closed,11,False\nTK-1102,2026-08-15,SCH-19,Levy_Query,Internal_Accounts,0,0,Closed,7,False\nTK-1103,2026-09-12,SCH-09,Gate_Access,Contractor_B,9400,9000,Closed,21,True\nTK-1104,2026-11-16,SCH-28,Landscaping,Contractor_A,4100,5100,Closed,7,False\nTK-1105,2026-07-06,SCH-33,Plumbing,Contractor_C,59700,60100,Closed,15,True\nTK-1106,2026-10-22,SCH-11,Plumbing,Contractor_C,9800,10100,Closed,23,True\nTK-1107,2026-10-23,SCH-18,Plumbing,Contractor_C,55600,55400,Closed,20,True\nTK-1108,2026-12-17,SCH-10,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_In_Progress,12,False\nTK-1109,2026-11-06,SCH-15,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_Stalled,53,True\nTK-1110,2026-12-25,SCH-33,Electrical,Contractor_B,59800,66100,Closed,9,False\nTK-1111,2026-12-26,SCH-01,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_In_Progress,3,False\nTK-1112,2026-09-26,SCH-07,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,25,True\nTK-1113,2026-07-21,SCH-14,Landscaping,Contractor_B,54600,53500,Closed,10,False\nTK-1114,2026-08-11,SCH-15,Plumbing,Contractor_B,6800,7500,Closed,22,True\nTK-1115,2026-12-16,SCH-35,Electrical,Contractor_D,42900,40700,Closed,11,False\nTK-1116,2026-09-28,SCH-29,Waterproofing,Contractor_B,9300,10100,Closed,14,False\nTK-1117,2026-07-30,SCH-27,Gate_Access,Contractor_B,17800,17500,Closed,11,False\nTK-1118,2026-12-28,SCH-14,Levy_Query,Internal_Accounts,0,0,Open_In_Progress,1,False\nTK-1119,2026-11-23,SCH-23,Electrical,Contractor_D,3000,2900,Open_Stalled,36,True\nTK-1120,2026-10-25,SCH-10,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,22,True\nTK-1121,2026-12-18,SCH-28,Waterproofing,Contractor_C,42600,40000,Open_In_Progress,11,False\nTK-1122,2026-12-18,SCH-11,Levy_Query,Internal_Accounts,0,0,Open_In_Progress,11,False\nTK-1123,2026-11-02,SCH-27,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_Stalled,57,True\nTK-1124,2026-09-23,SCH-05,Plumbing,Contractor_A,38100,53300,Open_Stalled,97,True\nTK-1125,2026-07-04,SCH-10,Levy_Query,Internal_Accounts,0,0,Closed,9,False\nTK-1126,2026-12-20,SCH-35,Electrical,Contractor_C,54300,55400,Open_In_Progress,9,False\nTK-1127,2026-07-17,SCH-31,Levy_Query,Internal_Accounts,0,0,Closed,6,False\nTK-1128,2026-12-21,SCH-08,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_In_Progress,8,False\nTK-1129,2026-12-25,SCH-24,Electrical,Contractor_B,33400,35900,Open_In_Progress,4,False\nTK-1130,2026-10-05,SCH-01,Gate_Access,Contractor_D,4900,4700,Closed,24,True\nTK-1131,2026-10-11,SCH-02,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,6,False\nTK-1132,2026-12-26,SCH-23,Gate_Access,Contractor_C,43000,46600,Open_In_Progress,3,False\nTK-1133,2026-08-09,SCH-08,Gate_Access,Contractor_A,17400,23300,Closed,12,False\nTK-1134,2026-09-06,SCH-14,Landscaping,Contractor_B,59800,61800,Closed,10,False\nTK-1135,2026-07-02,SCH-16,Electrical,Contractor_C,23000,24300,Closed,2,False\nTK-1136,2026-08-12,SCH-28,Gate_Access,Contractor_D,44300,48800,Closed,9,False\nTK-1137,2026-10-01,SCH-10,Waterproofing,Contractor_A,51200,71800,Closed,11,False\nTK-1138,2026-09-01,SCH-15,Gate_Access,Contractor_B,23900,24600,Closed,9,False\nTK-1139,2026-09-25,SCH-29,Landscaping,Contractor_D,35600,35200,Open_Stalled,95,True\nTK-1140,2026-11-20,SCH-29,Gate_Access,Contractor_B,28400,28800,Closed,16,True\nTK-1141,2026-12-20,SCH-30,Electrical,Contractor_C,26800,29300,Open_In_Progress,9,False\nTK-1142,2026-11-13,SCH-29,Plumbing,Contractor_A,33900,46400,Closed,9,False\nTK-1143,2026-12-24,SCH-09,Plumbing,Contractor_C,37700,41600,Closed,23,True\nTK-1144,2026-08-05,SCH-29,Waterproofing,Contractor_C,40800,44800,Closed,17,True\nTK-1145,2026-12-26,SCH-04,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_In_Progress,3,False\nTK-1146,2026-12-15,SCH-21,Waterproofing,Contractor_A,28500,40900,Closed,21,True\nTK-1147,2026-08-11,SCH-14,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,2,False\nTK-1148,2026-12-21,SCH-20,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_In_Progress,8,False\nTK-1149,2026-10-27,SCH-32,Gate_Access,Contractor_D,3900,3700,Closed,18,True\nTK-1150,2026-08-07,SCH-06,Gate_Access,Contractor_A,39000,48900,Closed,7,False\nTK-1151,2026-12-01,SCH-05,Electrical,Contractor_A,38400,49800,Closed,5,False\nTK-1152,2026-12-23,SCH-24,Electrical,Contractor_C,36100,37900,Open_In_Progress,6,False\nTK-1153,2026-12-27,SCH-03,Gate_Access,Contractor_C,19500,18400,Closed,6,False\nTK-1154,2026-10-04,SCH-19,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,14,False\nTK-1155,2026-12-13,SCH-30,Gate_Access,Contractor_D,41900,44800,Closed,14,False\nTK-1156,2026-08-29,SCH-02,Plumbing,Contractor_D,15100,16400,Closed,9,False\nTK-1157,2026-11-21,SCH-04,Plumbing,Contractor_D,45200,43500,Closed,19,True\nTK-1158,2026-12-18,SCH-14,Electrical,Contractor_C,4200,4500,Closed,20,True\nTK-1159,2026-12-12,SCH-23,Levy_Query,Internal_Accounts,0,0,Open_Stalled,17,True\nTK-1160,2026-11-09,SCH-11,Electrical,Contractor_D,14300,13400,Open_Stalled,50,True\nTK-1161,2026-10-05,SCH-08,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,12,False\nTK-1162,2026-12-16,SCH-01,Plumbing,Contractor_A,49000,70600,Closed,19,True\nTK-1163,2026-10-03,SCH-20,Landscaping,Contractor_C,18400,18500,Closed,20,True\nTK-1164,2026-11-30,SCH-21,Electrical,Contractor_C,22500,22200,Closed,11,False\nTK-1165,2026-11-15,SCH-33,Gate_Access,Contractor_D,39700,43900,Closed,19,True\nTK-1166,2026-12-26,SCH-29,Levy_Query,Internal_Accounts,0,0,Open_In_Progress,3,False\nTK-1167,2026-10-26,SCH-13,Plumbing,Contractor_D,5900,5600,Closed,2,False\nTK-1168,2026-11-28,SCH-22,Gate_Access,Contractor_D,6400,6200,Closed,20,True\nTK-1169,2026-09-19,SCH-06,Waterproofing,Contractor_A,20100,24500,Closed,19,True\nTK-1170,2026-10-09,SCH-27,Levy_Query,Internal_Accounts,0,0,Open_Stalled,81,True\nTK-1171,2026-12-13,SCH-19,Gate_Access,Contractor_D,52800,48700,Closed,7,False\nTK-1172,2026-09-02,SCH-12,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,9,False\nTK-1173,2026-12-17,SCH-31,Levy_Query,Internal_Accounts,0,0,Open_In_Progress,12,False\nTK-1174,2026-12-19,SCH-31,Plumbing,Contractor_D,16100,17300,Closed,19,True\nTK-1175,2026-09-14,SCH-23,Electrical,Contractor_C,58300,60900,Closed,23,True\nTK-1176,2026-11-28,SCH-24,Electrical,Contractor_B,8500,9100,Closed,6,False\nTK-1177,2026-08-13,SCH-19,Waterproofing,Contractor_A,15900,20000,Closed,18,True\nTK-1178,2026-09-27,SCH-34,Electrical,Contractor_A,26800,38800,Closed,7,False\nTK-1179,2026-11-30,SCH-24,Landscaping,Contractor_B,33200,36000,Closed,12,False\nTK-1180,2026-09-28,SCH-35,Gate_Access,Contractor_D,28900,27300,Closed,13,False\nTK-1181,2026-12-22,SCH-10,Electrical,Contractor_A,37600,52300,Open_In_Progress,7,False\nTK-1182,2026-09-16,SCH-35,Gate_Access,Contractor_D,41700,39900,Closed,23,True\nTK-1183,2026-08-28,SCH-30,Waterproofing,Contractor_C,44700,41200,Closed,5,False\nTK-1184,2026-08-07,SCH-20,Plumbing,Contractor_D,20700,19600,Closed,23,True\nTK-1185,2026-12-22,SCH-12,Waterproofing,Contractor_C,59000,56000,Open_In_Progress,7,False\nTK-1186,2026-11-01,SCH-09,Gate_Access,Contractor_A,16500,23800,Closed,12,False\nTK-1187,2026-08-26,SCH-14,Waterproofing,Contractor_D,10700,11900,Closed,3,False\nTK-1188,2026-07-05,SCH-26,Waterproofing,Contractor_A,53300,78400,Closed,19,True\nTK-1189,2026-07-29,SCH-09,Electrical,Contractor_C,46700,43600,Closed,4,False\nTK-1190,2026-07-14,SCH-09,Electrical,Contractor_A,23300,34300,Closed,8,False\nTK-1191,2026-11-18,SCH-11,Landscaping,Contractor_B,11900,11600,Closed,16,True\nTK-1192,2026-07-07,SCH-02,Landscaping,Contractor_C,24300,25500,Closed,20,True\nTK-1193,2026-12-24,SCH-10,Gate_Access,Contractor_C,59000,64600,Open_In_Progress,5,False\nTK-1194,2026-08-26,SCH-22,Levy_Query,Internal_Accounts,0,0,Closed,3,False\nTK-1195,2026-08-31,SCH-12,Plumbing,Contractor_B,18800,20900,Closed,19,True\nTK-1196,2026-07-20,SCH-13,Electrical,Contractor_B,38700,37700,Closed,3,False\nTK-1197,2026-12-18,SCH-01,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_In_Progress,11,False\nTK-1198,2026-12-05,SCH-24,Gate_Access,Contractor_C,3500,3300,Closed,10,False\nTK-1199,2026-11-27,SCH-05,Levy_Query,Internal_Accounts,0,0,Closed,24,True\nTK-1200,2026-12-24,SCH-25,Electrical,Contractor_C,42400,41200,Closed,19,True\nTK-1201,2026-07-25,SCH-20,Electrical,Contractor_B,44200,44600,Closed,22,True\nTK-1202,2026-12-21,SCH-33,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_In_Progress,8,False\nTK-1203,2026-10-09,SCH-17,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_Stalled,81,True\nTK-1204,2026-08-10,SCH-26,Levy_Query,Internal_Accounts,0,0,Closed,5,False\nTK-1205,2026-07-06,SCH-19,Electrical,Contractor_A,24300,31200,Closed,18,True\nTK-1206,2026-07-25,SCH-05,Gate_Access,Contractor_A,49900,61000,Closed,8,False\nTK-1207,2026-07-15,SCH-09,Electrical,Contractor_A,57700,81800,Closed,21,True\nTK-1208,2026-10-24,SCH-01,Gate_Access,Contractor_B,27500,30000,Closed,6,False\nTK-1209,2026-12-16,SCH-16,Landscaping,Contractor_D,49000,48200,Open_In_Progress,13,False\nTK-1210,2026-10-21,SCH-31,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_Stalled,69,True\nTK-1211,2026-11-28,SCH-10,Plumbing,Contractor_C,17600,16700,Closed,6,False\nTK-1212,2026-10-20,SCH-18,Waterproofing,Contractor_B,30800,31900,Open_Stalled,70,True\nTK-1213,2026-10-09,SCH-18,Levy_Query,Internal_Accounts,0,0,Open_Stalled,81,True\nTK-1214,2026-10-12,SCH-02,Electrical,Contractor_B,37000,40500,Closed,23,True\nTK-1215,2026-12-12,SCH-25,Gate_Access,Contractor_A,37800,55900,Closed,12,False\nTK-1216,2026-08-04,SCH-33,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,14,False\nTK-1217,2026-12-11,SCH-34,Plumbing,Contractor_B,23200,22800,Closed,6,False\nTK-1218,2026-09-11,SCH-09,Plumbing,Contractor_B,18600,19900,Closed,7,False\nTK-1219,2026-12-14,SCH-14,Levy_Query,Internal_Accounts,0,0,Closed,6,False\nTK-1220,2026-09-30,SCH-01,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Closed,22,True\nTK-1221,2026-07-12,SCH-14,Landscaping,Contractor_A,13100,16500,Closed,22,True\nTK-1222,2026-08-01,SCH-15,Landscaping,Contractor_D,56200,61100,Closed,23,True\nTK-1223,2026-07-03,SCH-02,Plumbing,Contractor_A,20200,24200,Closed,14,False\nTK-1224,2026-09-05,SCH-32,Electrical,Contractor_B,23800,23900,Closed,5,False\nTK-1225,2026-11-24,SCH-27,Levy_Query,Internal_Accounts,0,0,Open_Stalled,35,True\nTK-1226,2026-12-22,SCH-03,Waterproofing,Contractor_A,40800,57000,Closed,20,True\nTK-1227,2026-12-15,SCH-20,Plumbing,Contractor_A,43300,58500,Closed,14,False\nTK-1228,2026-11-07,SCH-06,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_Stalled,52,True\nTK-1229,2026-12-26,SCH-22,Plumbing,Contractor_D,45200,41800,Open_In_Progress,3,False\nTK-1230,2026-12-17,SCH-12,Smart_Meter_Billing_Query,Internal_Accounts,0,0,Open_In_Progress,12,False\n",
+  levies: "record_date,scheme_id,levy_billed_zar,levy_collected_zar,arrears_60d_plus_zar,bulk_water_cost_zar,utility_recovered_zar,management_leads_source\n2026-07-31,SCH-01,475300,440100,18800,40500,38500,Referral\n2026-08-31,SCH-01,544900,497900,27500,38600,38600,Website_RFP\n2026-09-30,SCH-01,494800,486000,10400,50300,47600,Tender\n2026-10-31,SCH-01,410100,379900,22700,38800,37500,Tender\n2026-11-30,SCH-01,514900,498200,42900,40900,40500,Tender\n2026-12-31,SCH-01,461600,435100,13900,42600,42900,Tender\n2026-07-31,SCH-02,170700,168000,11600,11600,10800,Website_RFP\n2026-08-31,SCH-02,130300,129500,6100,11800,11200,Website_RFP\n2026-09-30,SCH-02,127300,123100,6700,11600,11700,Tender\n2026-10-31,SCH-02,153000,147200,11800,11300,10800,Referral\n2026-11-30,SCH-02,125500,117800,10000,13600,13400,Website_RFP\n2026-12-31,SCH-02,129500,124300,10100,11100,10500,Referral\n2026-07-31,SCH-03,243500,220100,12800,44100,22700,Trustee_Referral\n2026-08-31,SCH-03,227900,216100,9700,39500,20300,Trustee_Referral\n2026-09-30,SCH-03,200100,184000,8000,39300,22200,Trustee_Referral\n2026-10-31,SCH-03,231500,226200,5300,37300,20800,Referral\n2026-11-30,SCH-03,188400,183200,4100,38900,21000,Website_RFP\n2026-12-31,SCH-03,216600,200700,5800,40600,21200,Website_RFP\n2026-07-31,SCH-04,213700,207900,15300,20500,19400,Referral\n2026-08-31,SCH-04,194900,190400,13800,16200,16000,Trustee_Referral\n2026-09-30,SCH-04,227900,206500,14100,21300,20300,Website_RFP\n2026-10-31,SCH-04,212800,201400,10700,17000,17300,Tender\n2026-11-30,SCH-04,188900,174100,5800,21300,20000,Tender\n2026-12-31,SCH-04,233500,210900,19300,17500,,Trustee_Referral\n2026-07-31,SCH-05,226200,216400,13600,27700,27400,Referral\n2026-08-31,SCH-05,262000,260500,12200,27300,27000,Referral\n2026-09-30,SCH-05,225100,209400,9200,27600,27300,Referral\n2026-10-31,SCH-05,225000,206300,13100,21700,20600,Referral\n2026-11-30,SCH-05,255200,234100,5400,21300,20600,Website_RFP\n2026-12-31,SCH-05,212700,201800,15100,24300,23100,Tender\n2026-07-31,SCH-06,349200,330600,29800,39300,38500,Referral\n2026-08-31,SCH-06,382500,355800,14900,36000,34500,Trustee_Referral\n2026-09-30,SCH-06,421400,412600,29700,28500,27800,Tender\n2026-10-31,SCH-06,372400,351400,31000,30800,30500,Tender\n2026-11-30,SCH-06,422500,389800,12900,32300,31000,Tender\n2026-12-31,SCH-06,373900,349400,23900,31200,31700,Tender\n2026-07-31,SCH-07,259400,246200,18400,24400,24500,Tender\n2026-08-31,SCH-07,265900,251400,18700,25000,,Referral\n2026-09-30,SCH-07,324800,319800,24900,21800,21700,Website_RFP\n2026-10-31,SCH-07,318400,311300,19400,23500,23700,Trustee_Referral\n2026-11-30,SCH-07,269300,247600,8700,30100,30400,Trustee_Referral\n2026-12-31,SCH-07,324400,308500,13600,24200,23500,Referral\n2026-07-31,SCH-08,263900,258200,15400,21600,20500,Website_RFP\n2026-08-31,SCH-08,245100,239600,17700,22100,22200,Website_RFP\n2026-09-30,SCH-08,270900,248400,10000,25400,24500,Referral\n2026-10-31,SCH-08,246300,243000,15500,25700,25700,Tender\n2026-11-30,SCH-08,231800,216800,12500,18500,18200,Website_RFP\n2026-12-31,SCH-08,217900,207500,10900,24400,24100,Website_RFP\n2026-07-31,SCH-09,106600,102900,7500,10700,10000,Tender\n2026-08-31,SCH-09,100000,91800,5500,11300,10700,Tender\n2026-09-30,SCH-09,98500,92000,2700,11000,11000,Trustee_Referral\n2026-10-31,SCH-09,92400,89900,4500,8700,8700,Trustee_Referral\n2026-11-30,SCH-09,111000,107400,4500,8700,8500,Trustee_Referral\n2026-12-31,SCH-09,110100,107700,2300,10600,10400,Website_RFP\n2026-07-31,SCH-10,265500,261900,12800,31000,31200,Referral\n2026-08-31,SCH-10,255700,239300,18300,28200,27400,Tender\n2026-09-30,SCH-10,293100,291100,7400,25400,25600,Referral\n2026-10-31,SCH-10,278700,261100,13100,25400,24400,Trustee_Referral\n2026-11-30,SCH-10,239800,237900,15600,27900,26200,Website_RFP\n2026-12-31,SCH-10,325100,312000,29000,31500,30300,Website_RFP\n2026-07-31,SCH-11,526300,477300,39400,42600,42300,Referral\n2026-08-31,SCH-11,526900,509800,35700,60100,59000,Referral\n2026-09-30,SCH-11,616600,561800,20800,57500,54500,Website_RFP\n2026-10-31,SCH-11,622400,563300,41500,58400,55500,Trustee_Referral\n2026-11-30,SCH-11,577200,535400,30800,57100,54600,Trustee_Referral\n2026-12-31,SCH-11,623900,596200,28300,45400,43700,Website_RFP\n2026-07-31,SCH-12,410700,398400,24400,33100,33300,Referral\n2026-08-31,SCH-12,307000,293900,12200,37900,38400,Trustee_Referral\n2026-09-30,SCH-12,339300,333600,7100,33400,32600,Referral\n2026-10-31,SCH-12,394700,368800,11100,38600,36300,Referral\n2026-11-30,SCH-12,335700,318000,27000,31400,30300,Trustee_Referral\n2026-12-31,SCH-12,378800,365300,27200,36100,35000,Tender\n2026-07-31,SCH-13,305600,300800,12300,33300,33300,Referral\n2026-08-31,SCH-13,322900,306400,23000,35900,36600,Referral\n2026-09-30,SCH-13,404900,381400,27700,31900,32100,Website_RFP\n2026-10-31,SCH-13,420700,388200,13800,35900,33900,Tender\n2026-11-30,SCH-13,335600,317600,28800,28000,27300,Website_RFP\n2026-12-31,SCH-13,366400,358200,23200,31200,30800,Trustee_Referral\n2026-07-31,SCH-14,192400,180300,16100,16400,16000,Trustee_Referral\n2026-08-31,SCH-14,236900,217400,11600,23500,22400,Trustee_Referral\n2026-09-30,SCH-14,246000,243700,14700,16900,16400,Website_RFP\n2026-10-31,SCH-14,240000,226200,9500,23300,22500,Website_RFP\n2026-11-30,SCH-14,212700,205700,10700,21500,21100,Website_RFP\n2026-12-31,SCH-14,181200,172400,10500,20100,20300,Tender\n2026-07-31,SCH-15,426400,402200,13100,88200,48100,Referral\n2026-08-31,SCH-15,489900,459000,11500,80400,45700,Website_RFP\n2026-09-30,SCH-15,355000,324800,31500,76600,39500,Tender\n2026-10-31,SCH-15,395400,366800,20700,74600,42300,Website_RFP\n2026-11-30,SCH-15,352600,318300,15500,76300,39800,Website_RFP\n2026-12-31,SCH-15,356300,349700,16300,86600,,Trustee_Referral\n2026-07-31,SCH-16,523700,510600,34200,48200,46300,Trustee_Referral\n2026-08-31,SCH-16,553400,549700,13300,45000,,Tender\n2026-09-30,SCH-16,564500,528700,19900,41900,41200,Tender\n2026-10-31,SCH-16,466100,445500,18200,51400,49900,Referral\n2026-11-30,SCH-16,529500,501600,21500,46700,,Tender\n2026-12-31,SCH-16,407000,402700,17800,52000,48800,Tender\n2026-07-31,SCH-17,514000,497300,19000,109100,62900,Trustee_Referral\n2026-08-31,SCH-17,613800,570100,49400,106200,58500,Website_RFP\n2026-09-30,SCH-17,573500,540700,24800,118300,63000,Website_RFP\n2026-10-31,SCH-17,527200,477400,40400,111800,61600,Tender\n2026-11-30,SCH-17,534500,484100,36900,102400,54800,Trustee_Referral\n2026-12-31,SCH-17,638700,595900,45500,114600,62700,Tender\n2026-07-31,SCH-18,177300,165100,9000,18300,17200,Trustee_Referral\n2026-08-31,SCH-18,244000,236700,15100,15700,15400,Referral\n2026-09-30,SCH-18,216700,212600,5400,22600,21900,Website_RFP\n2026-10-31,SCH-18,183800,170900,9000,19000,19100,Referral\n2026-11-30,SCH-18,217500,208500,12300,20300,20000,Tender\n2026-12-31,SCH-18,238000,232000,13500,20000,20100,Tender\n2026-07-31,SCH-19,407400,402400,36500,94300,50700,Referral\n2026-08-31,SCH-19,431300,405800,13000,105300,60000,Referral\n2026-09-30,SCH-19,491300,479200,11600,105600,60300,Referral\n2026-10-31,SCH-19,477800,445100,10600,98300,50400,Tender\n2026-11-30,SCH-19,453500,416200,10300,105000,57700,Trustee_Referral\n2026-12-31,SCH-19,521700,478800,33300,89500,,Tender\n2026-07-31,SCH-20,192000,187600,14300,16700,15900,Trustee_Referral\n2026-08-31,SCH-20,142800,141800,12500,12500,12100,Tender\n2026-09-30,SCH-20,145400,141700,12200,13500,13600,Trustee_Referral\n2026-10-31,SCH-20,144200,140400,10600,15200,14400,Referral\n2026-11-30,SCH-20,189600,180100,15800,16700,16800,Referral\n2026-12-31,SCH-20,160400,147500,10200,19100,17900,Referral\n2026-07-31,SCH-21,233500,232000,7700,24200,23100,Tender\n2026-08-31,SCH-21,243500,230000,12600,23000,22500,Tender\n2026-09-30,SCH-21,238000,220000,15100,27300,26400,Referral\n2026-10-31,SCH-21,262900,250900,12100,22200,21600,Website_RFP\n2026-11-30,SCH-21,278900,262600,22000,24000,23800,Website_RFP\n2026-12-31,SCH-21,244900,239900,6300,25600,26000,Tender\n2026-07-31,SCH-22,203600,196300,16800,23800,24200,Trustee_Referral\n2026-08-31,SCH-22,257500,252500,8900,27100,25900,Tender\n2026-09-30,SCH-22,223500,203100,14600,26100,24800,Referral\n2026-10-31,SCH-22,263800,238500,20500,22300,21900,Trustee_Referral\n2026-11-30,SCH-22,215500,213700,16300,21700,21700,Tender\n2026-12-31,SCH-22,264400,238100,10800,22500,22800,Referral\n2026-07-31,SCH-23,271700,251900,17500,21800,21100,Trustee_Referral\n2026-08-31,SCH-23,255000,234600,10500,21600,21500,Tender\n2026-09-30,SCH-23,273100,249100,22300,27900,27800,Trustee_Referral\n2026-10-31,SCH-23,282500,259600,15500,19500,19000,Tender\n2026-11-30,SCH-23,248500,236300,8500,22300,22600,Referral\n2026-12-31,SCH-23,271300,246100,19400,24400,23800,Tender\n2026-07-31,SCH-24,84600,78300,6000,6500,6500,Referral\n2026-08-31,SCH-24,87200,80800,7100,8400,8100,Referral\n2026-09-30,SCH-24,81100,78300,6300,7900,7700,Website_RFP\n2026-10-31,SCH-24,78400,77500,1700,7000,6600,Referral\n2026-11-30,SCH-24,71800,67000,3400,6300,5900,Tender\n2026-12-31,SCH-24,83000,80000,6500,9600,9200,Tender\n2026-07-31,SCH-25,111000,108900,3600,10200,10200,Trustee_Referral\n2026-08-31,SCH-25,127200,119100,10800,10800,10400,Tender\n2026-09-30,SCH-25,130100,119800,7600,12100,12300,Website_RFP\n2026-10-31,SCH-25,114300,111100,3700,12800,12000,Website_RFP\n2026-11-30,SCH-25,128500,118000,9600,12500,12500,Trustee_Referral\n2026-12-31,SCH-25,123700,113100,6800,13900,13200,Tender\n2026-07-31,SCH-26,486200,456300,40200,50300,47300,Website_RFP\n2026-08-31,SCH-26,499100,452200,38700,49100,49500,Trustee_Referral\n2026-09-30,SCH-26,516500,486700,21400,60600,57800,Trustee_Referral\n2026-10-31,SCH-26,625100,599800,29500,48300,46700,Trustee_Referral\n2026-11-30,SCH-26,478800,467800,35600,53400,51900,Trustee_Referral\n2026-12-31,SCH-26,477000,432900,26100,55200,54600,Tender\n2026-07-31,SCH-27,381800,352900,15500,36000,35900,Referral\n2026-08-31,SCH-27,360000,351800,12800,36800,37000,Tender\n2026-09-30,SCH-27,382000,366700,10800,40500,38200,Trustee_Referral\n2026-10-31,SCH-27,316600,299000,12600,32200,32000,Referral\n2026-11-30,SCH-27,409700,379300,21600,38800,38000,Tender\n2026-12-31,SCH-27,396900,381800,29200,30500,30000,Referral\n2026-07-31,SCH-28,382400,353800,15200,33400,32100,Referral\n2026-08-31,SCH-28,388900,384800,29400,37900,,Referral\n2026-09-30,SCH-28,419000,414400,22000,34900,32500,Referral\n2026-10-31,SCH-28,390900,359500,23500,32500,30900,Trustee_Referral\n2026-11-30,SCH-28,360000,346100,9000,31100,31200,Website_RFP\n2026-12-31,SCH-28,345300,341800,17700,29300,29900,Website_RFP\n2026-07-31,SCH-29,146900,133200,11700,14900,14000,Trustee_Referral\n2026-08-31,SCH-29,146400,138900,9600,13200,13000,Website_RFP\n2026-09-30,SCH-29,162900,158400,12000,16300,16200,Tender\n2026-10-31,SCH-29,174100,159000,8800,17600,17600,Trustee_Referral\n2026-11-30,SCH-29,176500,167400,7900,17000,16800,Website_RFP\n2026-12-31,SCH-29,176900,167200,3900,12800,12400,Tender\n2026-07-31,SCH-30,451900,443300,23700,37700,37300,Referral\n2026-08-31,SCH-30,465900,461800,32100,37200,34700,Website_RFP\n2026-09-30,SCH-30,394700,381500,26000,33700,32900,Trustee_Referral\n2026-10-31,SCH-30,370300,342400,22700,41600,40600,Website_RFP\n2026-11-30,SCH-30,374000,367800,18300,38300,37200,Tender\n2026-12-31,SCH-30,438900,399500,34400,43500,43500,Trustee_Referral\n2026-07-31,SCH-31,299800,281500,7000,29600,29600,Website_RFP\n2026-08-31,SCH-31,276900,259400,9600,23000,23400,Trustee_Referral\n2026-09-30,SCH-31,300900,296200,24400,29600,29400,Referral\n2026-10-31,SCH-31,311100,301500,17900,22000,21200,Referral\n2026-11-30,SCH-31,270400,255000,21700,24000,23000,Tender\n2026-12-31,SCH-31,239100,221600,6700,28200,26300,Trustee_Referral\n2026-07-31,SCH-32,167800,164400,9600,12300,11800,Referral\n2026-08-31,SCH-32,167400,159400,6500,12900,12800,Referral\n2026-09-30,SCH-32,129500,125900,4600,16400,16100,Tender\n2026-10-31,SCH-32,145000,131200,3900,16100,15200,Trustee_Referral\n2026-11-30,SCH-32,170000,161300,8700,16100,16200,Website_RFP\n2026-12-31,SCH-32,135600,133700,8500,15000,14600,Website_RFP\n2026-07-31,SCH-33,273500,262000,14000,35200,34700,Trustee_Referral\n2026-08-31,SCH-33,274800,253700,10200,33300,32500,Referral\n2026-09-30,SCH-33,279900,267800,16600,26200,25400,Website_RFP\n2026-10-31,SCH-33,263300,243500,21800,26200,25300,Tender\n2026-11-30,SCH-33,283100,280100,22800,29200,29300,Trustee_Referral\n2026-12-31,SCH-33,326800,307600,22600,35100,32700,Website_RFP\n2026-07-31,SCH-34,110500,101600,2400,11200,11200,Tender\n2026-08-31,SCH-34,138600,129600,9300,12300,12500,Website_RFP\n2026-09-30,SCH-34,144700,137600,5200,11000,10300,Website_RFP\n2026-10-31,SCH-34,144400,141400,7200,10300,10300,Referral\n2026-11-30,SCH-34,135200,129200,7500,14300,14200,Referral\n2026-12-31,SCH-34,125700,123000,5000,12100,11300,Website_RFP\n2026-07-31,SCH-35,190600,177500,10400,17900,18100,Referral\n2026-08-31,SCH-35,192700,176100,10600,18300,17300,Referral\n2026-09-30,SCH-35,143200,134600,12700,15700,14800,Website_RFP\n2026-10-31,SCH-35,161300,150200,12400,18800,18700,Trustee_Referral\n2026-11-30,SCH-35,143400,139500,4900,14000,13300,Website_RFP\n2026-12-31,SCH-35,179300,174900,14200,18600,18600,Trustee_Referral\n"
+};
+
+/* ---------------- helpers ---------------- */
+function normKey(h){ return String(h||"").toLowerCase().replace(/[^a-z0-9]/g,""); }
+function splitCSVLine(line){
+  var out=[], cur="", q=false;
+  for (var i=0;i<line.length;i++){
+    var c=line[i];
+    if (q){
+      if (c==='"'){ if (line[i+1]==='"'){cur+='"';i++;} else {q=false;} }
+      else cur+=c;
+    } else if (c==='"'){ q=true; }
+    else if (c===","){ out.push(cur); cur=""; }
+    else cur+=c;
+  }
+  out.push(cur);
+  return out;
+}
+function parseCSV(text){
+  text = String(text||"").replace(/^\uFEFF/,"");
+  var lines = text.split(/\r\n|\n|\r/).filter(function(l){ return l.trim()!==""; });
+  if (!lines.length) return {headers:[], rows:[]};
+  var raw = splitCSVLine(lines[0]).map(normKey);
+  var rows = [];
+  for (var i=1;i<lines.length;i++){
+    var cells = splitCSVLine(lines[i]);
+    var o = {};
+    for (var j=0;j<raw.length;j++) o[raw[j]] = (cells[j]!==undefined? cells[j].trim() : "");
+    rows.push(o);
+  }
+  return {headers:raw, rows:rows};
+}
+function pick(row, aliases){
+  for (var i=0;i<aliases.length;i++){ var k=normKey(aliases[i]); if (row[k]!==undefined && row[k]!=="") return row[k]; }
+  return "";
+}
+function has(row, aliases){
+  for (var i=0;i<aliases.length;i++){ if (row[normKey(aliases[i])]!==undefined) return true; }
+  return false;
+}
+function num(v){
+  if (v===null||v===undefined) return null;
+  var s = String(v).trim();
+  if (!s) return null;
+  s = s.replace(/[Rr\s\u00a0]/g,"").replace(/[Zz][Aa][Rr]$/,"");
+  var neg = /^\(.*\)$/.test(s) || /^-/.test(s);
+  s = s.replace(/[()]/g,"").replace(/^-/,"");
+  if (s==="") return null;
+  if (s.indexOf(",")>-1 && s.indexOf(".")>-1){
+    if (s.lastIndexOf(",") > s.lastIndexOf(".")) s = s.replace(/\./g,"").replace(",",".");
+    else s = s.replace(/,/g,"");
+  } else if (s.indexOf(",")>-1){
+    s = /,\d{2}$/.test(s) ? s.replace(",",".") : s.replace(/,/g,"");
+  } else if (s.indexOf(".")>-1){
+    var parts = s.split(".");
+    if (parts.length>2) s = s.replace(/\./g,"");
+  }
+  var n = Number(s);
+  if (!isFinite(n)) return null;
+  return neg ? -n : n;
+}
+function fmtR(n, dp){
+  if (n===null||n===undefined||!isFinite(n)) return "—";
+  var neg = n < 0;
+  var v = Math.abs(n);
+  var s = (dp ? v.toFixed(dp) : String(Math.round(v)));
+  var bits = s.split(".");
+  bits[0] = bits[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  return (neg?"-R":"R") + bits.join(",");
+}
+function fmtR0(n){ return fmtR(n,0); }
+function fmtPct(n, dp){ if (n===null||!isFinite(n)) return "—"; return (n).toFixed(dp===undefined?1:dp) + "%"; }
+function fmtInt(n){ if (n===null||!isFinite(n)) return "—"; return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," "); }
+function esc(s){ return String(s===undefined||s===null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function el(id){ return document.getElementById(id); }
+function daysBetween(a,b){ return Math.round((b-a)/86400000); }
+function parseDate(s){
+  if (!s) return null;
+  var m = String(s).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return new Date(Date.UTC(+m[1], +m[2]-1, +m[3]));
+  m = String(s).trim().match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})/);
+  if (m) return new Date(Date.UTC(+m[3], +m[2]-1, +m[1]));
+  var d = new Date(s);
+  if (isNaN(d.getTime())) return null;
+  return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+}
+function isoDate(d){ return d ? d.toISOString().slice(0,10) : ""; }
+function prettyDate(d){ if (!d) return "—"; return d.getUTCDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()]+" "+d.getUTCFullYear(); }
+
+var SPEC = {
+  schemes: {
+    name:"schemes_portfolio.csv",
+    required: [["id",["schemeid","scheme","id"]],["name",["schemename","name","complex"]],["suburb",["suburb","area","location"]],["units",["units","unitcount"]],["manager",["portfoliomanager","manager","portfolio"]],["fee",["monthlymgmtfeezar","monthlymgmtfee","managementfeezar","fee"]]],
+    optional: [["agm",["agmmonth","agm"]]]
+  },
+  tickets: {
+    name:"tickets_maintenance.csv",
+    required: [["id",["ticketid","ticket","id"]],["date",["dateopened","date","opened"]],["scheme",["schemeid","scheme"]],["category",["category","type"]],["contractor",["contractorused","contractor","supplier"]],["quoted",["quotedzar","quoted","quote"]],["billed",["actualbilledzar","actualbilled","billed"]],["status",["status","state"]]],
+    optional: [["days",["daysopen","days"]],["sla",["slabreached","sla"]]]
+  },
+  levies: {
+    name:"levies_utilities.csv",
+    required: [["date",["recorddate","date","month"]],["scheme",["schemeid","scheme"]],["billed",["levybilledzar","levybilled","billed"]],["collected",["levycollectedzar","levycollected","collected"]],["arrears",["arrears60dpluszar","arrears60dplus","arrears60dzar","arrears60d","arrears"]],["water",["bulkwatercostzar","bulkwatercost","water"]]],
+    optional: [["recovered",["utilityrecoveredzar","utilityrecovered","recovered"]],["leads",["managementleadssource","leadsource","leads"]]]
+  }
+};
+function checkColumns(table, spec){
+  var missing = [];
+  for (var i=0;i<spec.required.length;i++){
+    var pair = spec.required[i], found = false;
+    for (var j=0;j<pair[1].length;j++){ if (table.headers.indexOf(normKey(pair[1][j]))>-1){ found=true; break; } }
+    if (!found) missing.push(pair[0]);
+  }
+  return missing;
+}
+
+function buildModel(raw){
+  var schT = parseCSV(raw.schemes), tkT = parseCSV(raw.tickets), lvT = parseCSV(raw.levies);
+  var errs = [];
+  [["schemes",schT,"schemes_portfolio.csv"],["tickets",tkT,"tickets_maintenance.csv"],["levies",lvT,"levies_utilities.csv"]].forEach(function(t){
+    var m = checkColumns(t[1], SPEC[t[0]]);
+    if (m.length) errs.push(t[2] + " is missing: " + m.join(", "));
+  });
+  if (errs.length) return {errors: errs};
+
+  var schemes = schT.rows.map(function(r){
+    return { id: pick(r,SPEC.schemes.required[0][1]),
+             name: pick(r,SPEC.schemes.required[1][1]).trim() || "Unnamed",
+             suburb: pick(r,SPEC.schemes.required[2][1]).trim() || "Unlabelled",
+             units: num(pick(r,SPEC.schemes.required[3][1])),
+             manager: pick(r,SPEC.schemes.required[4][1]).trim() || "Unassigned",
+             fee: num(pick(r,SPEC.schemes.required[5][1])),
+             agm: pick(r,SPEC.schemes.optional[0][1]).trim() };
+  });
+  var tickets = tkT.rows.map(function(r){
+    return { id: pick(r,SPEC.tickets.required[0][1]),
+             date: parseDate(pick(r,SPEC.tickets.required[1][1])),
+             scheme: pick(r,SPEC.tickets.required[2][1]).trim(),
+             category: pick(r,SPEC.tickets.required[3][1]).trim() || "Unlabelled",
+             contractor: pick(r,SPEC.tickets.required[4][1]).trim() || "Unassigned",
+             quoted: num(pick(r,SPEC.tickets.required[5][1])),
+             billed: num(pick(r,SPEC.tickets.required[6][1])),
+             status: pick(r,SPEC.tickets.required[7][1]).trim(),
+             statedDays: num(pick(r,SPEC.tickets.optional[0][1])),
+             slaFlag: /^(true|yes|1|y)$/i.test(String(pick(r,SPEC.tickets.optional[1][1])).trim()) };
+  });
+  var levies = lvT.rows.map(function(r){
+    return { date: parseDate(pick(r,SPEC.levies.required[0][1])),
+             scheme: pick(r,SPEC.levies.required[1][1]).trim(),
+             billed: num(pick(r,SPEC.levies.required[2][1])),
+             collected: num(pick(r,SPEC.levies.required[3][1])),
+             arrears: num(pick(r,SPEC.levies.required[4][1])),
+             water: num(pick(r,SPEC.levies.required[5][1])),
+             recovered: num(pick(r,SPEC.levies.optional[0][1])),
+             leads: pick(r,SPEC.levies.optional[1][1]) || "—" };
+  });
+  var hasOwner = schT.headers.some(function(h){ return /owner|resident|tenant|email|phone/.test(h); });
+  return {schemes:schemes, tickets:tickets, levies:levies, errors:[], hasOwner:hasOwner,
+          counts:{schemeRows:schemes.length, ticketRows:tickets.length, levyRows:levies.length}};
+}
+
+var STALL_DAYS = 14;
+var RISK_FLAGS = 2;   /* a scheme needs two measured flags to make the watchlist */
+
+function analyse(m){
+  var S = {};
+  m.schemes.forEach(function(s){ if (s.id) S[s.id] = s; });
+  var asAt = null;
+  m.tickets.forEach(function(t){ if (t.date && (!asAt || t.date > asAt)) asAt = t.date; });
+  m.levies.forEach(function(l){ if (l.date && (!asAt || l.date > asAt)) asAt = l.date; });
+  function age(d){ return (asAt && d) ? daysBetween(d, asAt) : null; }
+
+  var open = m.tickets.filter(function(t){ return !/closed|resolved|complete/i.test(t.status); });
+  var stalled = open.filter(function(t){ var a = age(t.date); return a !== null && a > STALL_DAYS; });
+  var utilStalled = stalled.filter(function(t){ return /meter|billing|levy|account/i.test(t.category); });
+
+  /* desks */
+  var desk = {};
+  function dk(n){ desk[n] = desk[n] || {manager:n, schemes:0, units:0, open:0, stalled:0, utilStalled:0, arrears:0, waterGap:0}; return desk[n]; }
+  m.schemes.forEach(function(s){ var d = dk(s.manager); d.schemes++; d.units += s.units || 0; });
+  open.forEach(function(t){ var s = S[t.scheme]; if (s) dk(s.manager).open++; });
+  stalled.forEach(function(t){ var s = S[t.scheme]; if (s) dk(s.manager).stalled++; });
+  utilStalled.forEach(function(t){ var s = S[t.scheme]; if (s) dk(s.manager).utilStalled++; });
+
+  /* contractors */
+  var con = {};
+  m.tickets.forEach(function(t){
+    if (!t.quoted || t.quoted <= 0) return;
+    var c = con[t.contractor] = con[t.contractor] || {contractor:t.contractor, jobs:0, quoted:0, billed:0, overJobs:0, worst:null};
+    c.jobs++; c.quoted += t.quoted; c.billed += (t.billed || 0);
+    var over = (t.billed || 0) - t.quoted;
+    if (over > 0){ c.overJobs++; if (!c.worst || over > c.worst.over) c.worst = {over:over, id:t.id, scheme:t.scheme}; }
+  });
+  var contractorRows = Object.keys(con).map(function(k){
+    var c = con[k];
+    c.overrunPct = c.quoted ? (c.billed/c.quoted - 1)*100 : null;
+    c.overrunValue = c.billed - c.quoted;
+    c.avgJob = c.jobs ? c.quoted/c.jobs : null;
+    return c;
+  }).sort(function(a,b){ return b.overrunValue - a.overrunValue; });
+
+  /* water and levies */
+  var water = {}, missingReadings = 0;
+  m.levies.forEach(function(l){
+    var w = water[l.scheme] = water[l.scheme] || {scheme:l.scheme, months:0, cost:0, recovered:0, missing:0, billed:0, collected:0, arrears:0};
+    w.months++; w.billed += l.billed || 0; w.collected += l.collected || 0; w.arrears += l.arrears || 0;
+    if (l.recovered === null) { w.missing++; missingReadings++; }
+    else { w.cost += l.water || 0; w.recovered += l.recovered; w.costed = (w.costed || 0) + 1; }
+  });
+  var waterRows = Object.keys(water).map(function(k){
+    var w = water[k], s = S[k];
+    w.name = s ? s.name : k; w.suburb = s ? s.suburb : "—"; w.manager = s ? s.manager : "—";
+    w.gap = w.cost - w.recovered;
+    w.gapPerMonth = w.costed ? w.gap/w.costed : null;
+    w.recoveryPct = w.cost ? w.recovered/w.cost*100 : null;
+    w.collectionPct = w.billed ? w.collected/w.billed*100 : null;
+    return w;
+  }).sort(function(a,b){ return b.gap - a.gap; });
+
+  var arrearsRows = waterRows.slice().sort(function(a,b){ return b.arrears - a.arrears; });
+
+  /* watchlist */
+  var byScheme = {};
+  m.schemes.forEach(function(s){ byScheme[s.id] = {scheme:s, stalled:0, utilStalled:0, open:0}; });
+  open.forEach(function(t){ var x = byScheme[t.scheme]; if (x) x.open++; });
+  stalled.forEach(function(t){ var x = byScheme[t.scheme]; if (x) { x.stalled++; if (/meter|billing|levy|account/i.test(t.category)) x.utilStalled++; } });
+  waterRows.forEach(function(w){ var x = byScheme[w.scheme]; if (x){ x.waterGap = w.gap; x.arrears = w.arrears; x.recoveryPct = w.recoveryPct; } });
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var watch = Object.keys(byScheme).map(function(k){
+    var x = byScheme[k], s = x.scheme;
+    x.flags = 0;
+    x.flagList = [];
+    if (x.stalled >= 2){ x.flags++; x.flagList.push(x.stalled + " open tickets older than " + STALL_DAYS + " days"); }
+    if ((x.arrears || 0) > 100000){ x.flags++; x.flagList.push("60-day arrears of " + fmtR0(x.arrears)); }
+    if ((x.waterGap || 0) > 50000){ x.flags++; x.flagList.push("water recovery gap of " + fmtR0(x.waterGap)); }
+    var mi = MONTHS.indexOf(s.agm);
+    if (mi >= 0 && asAt){
+      var monthsAway = (mi - asAt.getUTCMonth() + 12) % 12;
+      x.monthsToAgm = monthsAway;
+      x.agmSoon = monthsAway <= 3;
+      if (x.agmSoon){ x.flags++; x.flagList.push("AGM in " + (monthsAway === 0 ? "this month" : monthsAway + " month" + (monthsAway===1?"":"s"))); }
+    }
+    return x;
+  }).filter(function(x){ return x.flags >= RISK_FLAGS; })
+    .sort(function(a,b){ return b.flags - a.flags || b.stalled - a.stalled; });
+
+  /* totals */
+  var arrearsTotal = waterRows.reduce(function(s,w){ return s + (w.arrears||0); }, 0);
+  var waterGapTotal = waterRows.reduce(function(s,w){ return s + (w.gap||0); }, 0);
+  var overrunTotal = contractorRows.reduce(function(s,c){ return s + Math.max(0, c.overrunValue); }, 0);
+  var fees = m.schemes.reduce(function(s,x){ return s + (x.fee||0); }, 0);
+  var units = m.schemes.reduce(function(s,x){ return s + (x.units||0); }, 0);
+
+  var staleDays = m.tickets.filter(function(t){ return t.statedDays !== null && age(t.date) !== null && Math.abs(t.statedDays - age(t.date)) > 1; }).length;
+  var slaMismatch = m.tickets.filter(function(t){
+    var a = age(t.date); if (a === null) return false;
+    return t.slaFlag !== (a > STALL_DAYS) && !/closed|resolved|complete/i.test(t.status);
+  }).length;
+  var ticketsNoScheme = m.tickets.filter(function(t){ return !S[t.scheme]; }).length;
+  var schemesNoLevy = m.schemes.filter(function(s){ return !waterRows.some(function(w){ return w.scheme === s.id; }); }).length;
+
+  var checks = [];
+  checks.push({s:"ok", t:"Loaded " + fmtInt(m.schemes.length) + " schemes, " + fmtInt(m.tickets.length) + " tickets and " + fmtInt(m.levies.length) + " monthly levy records" + (asAt ? ", records to " + prettyDate(asAt) : "") + "."});
+  checks.push({s:"ok", t:"Open ticket age is recalculated from the date opened rather than read from the days_open column" + (staleDays ? "; " + fmtInt(staleDays) + " rows disagree with their own date and the date is used." : ", and the days_open column agrees with it.")});
+  if (slaMismatch) checks.push({s:"flag", t:fmtInt(slaMismatch) + " open tickets carry an sla_breached flag that disagrees with the age of the ticket. The page uses the age."});
+  checks.push(missingReadings
+    ? {s:"flag", t:fmtInt(missingReadings) + (missingReadings===1 ? " scheme month has" : " scheme months have") + " no utility recovery figure. " + (missingReadings===1 ? "That month is" : "Those months are") + " left out of the water totals and counted here, not treated as full recovery."}
+    : {s:"ok", t:"Every scheme month carries a utility recovery figure."});
+  if (ticketsNoScheme) checks.push({s:"flag", t:fmtInt(ticketsNoScheme) + " tickets carry a scheme ID that is not in the scheme list, so they cannot be tied to a desk."});
+  if (schemesNoLevy) checks.push({s:"flag", t:fmtInt(schemesNoLevy) + " schemes have no levy or utility records, so its arrears and water position are unknown."});
+  checks.push({s: m.hasOwner ? "flag" : "ok", t: m.hasOwner
+    ? "The scheme export carries owner or resident fields. Nothing on this page uses them; keep personal data out of the exports."
+    : "The exports carry no owner, resident or tenant details: scheme-level only."});
+  checks.push({s:"flag", t:"Nothing in these exports records trustee satisfaction, complaints or churn. The watchlist counts measured flags; it does not predict a resignation."});
+  checks.push({s:"flag", t:"Arrears are a balance on the levy account, not cash owed to the managing agent: the export does not show who owes it or how old each balance is beyond the 60-day total."});
+
+  return {
+    asAt: asAt,
+    counts:{schemes:m.schemes.length, units:units, tickets:m.tickets.length, open:open.length, stalled:stalled.length,
+            utilStalled:utilStalled.length, levyRows:m.levies.length},
+    totals:{fees:fees, arrears:arrearsTotal, waterGap:waterGapTotal, overrun:overrunTotal, missingReadings:missingReadings},
+    desks:Object.keys(desk).map(function(k){ return desk[k]; }).sort(function(a,b){ return b.stalled - a.stalled; }),
+    contractors:contractorRows, water:waterRows, arrearsRows:arrearsRows, watch:watch, checks:checks
+  };
+}
+
+/* ---------------- charts ---------------- */
+function barChart(rows, opts){
+  opts = opts || {};
+  var w = 900, rowH = 34, padL = 250, padR = 24, padT = 6, padB = 6;
+  var h = padT + rows.length*rowH + padB;
+  var vals = rows.map(function(r){ return r.value; }).concat([0]);
+  var maxPos = Math.max.apply(null, vals);
+  var maxNeg = Math.min.apply(null, vals);
+  var plotW = w - padL - padR;
+  var negSpace = maxNeg < 0 ? 108 : 0;         /* room for the value label of a losing bar */
+  var posSpace = maxPos > 0 ? 108 : 0;
+  var usable = plotW - negSpace - posSpace;
+  var negW = maxNeg < 0 ? (Math.abs(maxNeg)/(Math.abs(maxNeg)+Math.max(maxPos,0.0001))) * usable : 0;
+  var posW = usable - negW;
+  var zero = padL + negSpace + negW;
+  var svg = ['<svg class="chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(opts.label||"")+'">'];
+  rows.forEach(function(r,i){
+    var y = padT + i*rowH;
+    var len = r.value < 0 ? (Math.abs(r.value)/(Math.abs(maxNeg)||1))*negW : (r.value/(maxPos||1))*posW;
+    var x1 = r.value < 0 ? zero - len : zero + len;
+    var x = Math.min(zero, x1);
+    var col = r.value < 0 ? "var(--bad)" : (opts.color || "var(--good)");
+    var lbl = r.label.length > 34 ? r.label.slice(0,33)+"…" : r.label;
+    svg.push('<text x="'+(padL-16)+'" y="'+(y+rowH/2+4.5)+'" text-anchor="end" font-size="13" fill="#3c4a60">'+esc(lbl)+'</text>');
+    svg.push('<rect x="'+x.toFixed(1)+'" y="'+(y+8)+'" width="'+Math.max(len,0.8).toFixed(1)+'" height="'+(rowH-16)+'" rx="3" fill="'+col+'"></rect>');
+    var tx = r.value < 0 ? x1-7 : x1+7;
+    var anchor = r.value < 0 ? "end" : "start";
+    svg.push('<text x="'+tx.toFixed(1)+'" y="'+(y+rowH/2+4.5)+'" text-anchor="'+anchor+'" font-size="12.5" font-weight="650" fill="#0f172a">'+esc(r.text)+'</text>');
+  });
+  svg.push('<line x1="'+zero.toFixed(1)+'" y1="'+padT+'" x2="'+zero.toFixed(1)+'" y2="'+(h-padB)+'" stroke="#c8d2e0" stroke-width="1"></line>');
+  svg.push('</svg>');
+  return svg.join("");
+}
+var STATE = {model:null, analysis:null, question:0};
+
+function renderKpis(a){
+  var rows = [
+    {k:"Schemes managed", v:fmtInt(a.counts.schemes), n:fmtInt(a.counts.units) + " units", cls:""},
+    {k:"Open tickets", v:fmtInt(a.counts.open), n:fmtInt(a.counts.tickets) + " raised in the period", cls:""},
+    {k:"Older than 14 days", v:fmtInt(a.counts.stalled), n:fmtInt(a.counts.utilStalled) + " of them utility or billing", cls:a.counts.stalled?"alert":""},
+    {k:"Billed above quote", v:fmtR0(a.totals.overrun), n:"across all contractors", cls:a.totals.overrun?"alert":""},
+    {k:"Water recovery gap", v:fmtR0(a.totals.waterGap), n:"bulk water cost not recovered", cls:a.totals.waterGap?"alert":""},
+    {k:"60-day levy arrears", v:fmtR0(a.totals.arrears), n:"balance on levy accounts", cls:""}
+  ];
+  el("kpis").innerHTML = rows.map(function(r){
+    return '<div class="kpi ' + r.cls + '"><div class="k">' + esc(r.k) + '</div><div class="v">' + r.v + '</div><div class="n">' + esc(r.n) + '</div></div>';
+  }).join("");
+}
+
+var QUESTIONS = [
+  {q:"Which complexes and portfolio managers have the worst open ticket backlog?"},
+  {q:"Which contractors bill above their quote?"},
+  {q:"Which complexes are losing money on water and sitting on old levies?"},
+  {q:"Which schemes should we act on before their AGM?"}
+];
+
+function answer(i, a){
+  if (i===0){
+    var worstDesk = a.desks[0];
+    var topSchemes = a.watch.slice().sort(function(x,y){ return y.stalled - x.stalled; }).slice(0,5)
+                      .map(function(x){ return {label:x.scheme.name.slice(0,26), value:x.stalled, text:fmtInt(x.stalled) + " tickets"}; });
+    return {
+      head: (worstDesk ? worstDesk.manager + "'s desk holds " + fmtInt(worstDesk.stalled) + " of the " + fmtInt(a.counts.stalled) + " tickets older than 14 days across " + worstDesk.schemes + " schemes" : "No desk has a backlog") +
+            (worstDesk && a.counts.utilStalled ? ", and " + fmtInt(worstDesk.utilStalled) + " of the " + fmtInt(a.counts.utilStalled) + " stalled utility and billing queries sit on that desk." : "."),
+      tiles: a.desks.slice(0,4).map(function(d){
+        return {k:d.manager, v:fmtInt(d.stalled) + " stalled", n:fmtInt(d.open) + " open across " + d.schemes + " schemes",
+                cls: d.stalled > (a.counts.stalled/Math.max(1,a.desks.length)) ? "bad" : ""};
+      }),
+      chart: barChart(a.desks.map(function(d){ return {label:d.manager, value:d.stalled, text:fmtInt(d.stalled)}; }),
+                      {label:"Tickets older than 14 days, by portfolio manager", color:"var(--accent)"}),
+      guard: "Age is recalculated from the date the ticket was opened to the last record in the export, not read from the days_open column, which goes stale. A ticket marked closed is not counted even if its recorded age looks high.",
+      action: (worstDesk ? "Clear " + worstDesk.manager + "'s oldest utility and billing queries first: they are " + fmtInt(worstDesk.utilStalled) + " of the " + fmtInt(a.counts.utilStalled) + " stalled accounting tickets, and they are the ones trustees hear about." : "No backlog to clear.")
+    };
+  }
+  if (i===1){
+    var worst = a.contractors[0];
+    var total = a.contractors.reduce(function(s,c){ return s + Math.max(0, c.overrunValue); }, 0);
+    return {
+      head: (worst ? worst.contractor.replace(/_/g," ") + " bills " + fmtPct(worst.overrunPct) + " above quote: " + fmtR0(worst.overrunValue) + " extra over " + fmtInt(worst.jobs) + " jobs" : "No contractor is billing above quote") +
+            (total && worst ? ", which is " + fmtPct(total ? Math.max(0,worst.overrunValue)/total*100 : null) + " of all over-quote billing in the export." : "."),
+      tiles: a.contractors.slice(0,4).map(function(c){
+        return {k:c.contractor.replace(/_/g," "), v:fmtPct(c.overrunPct), n:fmtR0(c.overrunValue) + " over " + fmtInt(c.jobs) + " jobs",
+                cls: c.overrunPct > 10 ? "bad" : ""};
+      }),
+      chart: barChart(a.contractors.map(function(c){ return {label:c.contractor.replace(/_/g," "), value:c.overrunPct, text:fmtPct(c.overrunPct)}; }),
+                      {label:"Billed against quoted, by contractor", color:"var(--accent)"}),
+      guard: "Overrun is billed minus quoted on every job that carries a quote, including jobs that came in under quote. A large single job can move a contractor's average, so the job count is shown beside it.",
+      action: (worst && worst.worst ? "Put " + worst.contractor.replace(/_/g," ") + " on a variation order: the biggest single overrun is " + fmtR0(worst.worst.over) + " on ticket " + worst.worst.id + ". Require written approval above 10% before work starts." : "Keep the current contractors and review quotes quarterly.")
+    };
+  }
+  if (i===2){
+    var top = a.water.slice(0,5);
+    var arrearsTop = a.arrearsRows[0];
+    return {
+      head: fmtR0(a.totals.waterGap) + " of bulk water cost was not recovered across the portfolio over the period, and " +
+            (top[0] ? top[0].name + " alone accounts for " + fmtR0(top[0].gap) : "no single scheme stands out") +
+            ". 60-day arrears stand at " + fmtR0(a.totals.arrears) + ".",
+      tiles: (top[0] ? [{k:top[0].name.slice(0,24), v:fmtR0(top[0].gap), n:fmtPct(top[0].recoveryPct) + " of water recovered", cls:"bad"}] : []).concat(
+        top.slice(1,3).map(function(w){ return {k:w.name.slice(0,24), v:fmtR0(w.gap), n:fmtPct(w.recoveryPct) + " of water recovered", cls:"bad"}; }),
+        (arrearsTop ? [{k:"Largest 60-day arrears", v:fmtR0(arrearsTop.arrears), n:arrearsTop.name.slice(0,26) + ", " + arrearsTop.suburb, cls:"bad"}] : [])),
+      chart: barChart(top.map(function(w){ return {label:w.name.slice(0,24), value:w.gap, text:fmtR0(w.gap)}; }),
+                      {label:"Water cost not recovered, by scheme", color:"var(--accent)"}),
+      guard: "The gap is bulk water cost minus what was recovered from owners. " + fmtInt(a.totals.missingReadings) + " scheme months carry no recovery figure and are left out rather than counted as full recovery. Arrears are a levy-account balance, not cash owed to the agent.",
+      action: (top[0] ? "Fix metering on " + top[0].name + " first: " + fmtR0(top[0].gapPerMonth) + " a month is not being recovered, and the scheme's own trustees will see it at the next financial review." : "No recovery gap to fix.")
+    };
+  }
+  var soon = a.watch.filter(function(x){ return x.agmSoon; });
+  var worstW = a.watch[0];
+  return {
+    head: fmtInt(a.watch.length) + " schemes carry at least " + RISK_FLAGS + " measured risk flags" +
+          (soon.length ? ", and " + fmtInt(soon.length) + " of them have an AGM within three months" : "") +
+          (worstW ? ". " + worstW.scheme.name + " carries " + worstW.flags + "." : "."),
+    tiles: a.watch.slice(0,4).map(function(x){
+      return {k:x.scheme.name.slice(0,22), v:fmtInt(x.flags) + " flags", n:x.scheme.suburb + ", " + x.scheme.manager + (x.agmSoon ? ", AGM soon" : ""), cls:"bad"};
+    }),
+    chart: barChart(a.watch.slice(0,8).map(function(x){ return {label:x.scheme.name.slice(0,22), value:x.flags, text:fmtInt(x.flags) + " flags"}; }),
+                    {label:"Measured risk flags per scheme", color:"var(--accent)"}),
+    guard: "This is a watchlist, not a prediction. The exports record no trustee complaints, satisfaction or resignations, so churn itself cannot be measured. A scheme gets a flag for each thing the exports do show: two or more tickets open past 14 days, 60-day arrears above R100 000, a water recovery gap above R50 000, or an AGM within three months.",
+    action: (worstW ? "Put " + worstW.scheme.name + " on the agenda: " + worstW.flagList.join("; ") + ". Walk the trustees through the numbers before the AGM, not at it." : "No scheme carries two flags in this export.")
+  };
+}
+
+function renderQuestion(i){
+  var a = STATE.analysis;
+  var ans = answer(i, a);
+  el("ansQ").textContent = "Answer " + (i+1) + " of 4";
+  el("ansHead").textContent = ans.head;
+  el("ansTiles").innerHTML = ans.tiles.map(function(t){
+    return '<div class="tile ' + (t.cls||"") + '"><div class="k">' + esc(t.k) + '</div><div class="v">' + esc(t.v) + '</div><div class="n">' + esc(t.n) + '</div></div>';
+  }).join("");
+  el("ansChart").innerHTML = ans.chart;
+  el("ansGuard").innerHTML = '<span class="lbl">What this can and cannot prove</span>' + esc(ans.guard);
+  el("ansAction").innerHTML = '<span class="lbl">Next action</span>' + esc(ans.action);
+  var chips = el("chips").querySelectorAll("button");
+  for (var k=0;k<chips.length;k++) chips[k].setAttribute("aria-pressed", k===i ? "true":"false");
+}
+
+function renderTables(a){
+  var dh = '<thead><tr><th>Portfolio manager</th><th class="num">Schemes</th><th class="num">Units</th><th class="num">Open tickets</th><th class="num">Older than 14 days</th><th class="num">Stalled utility or billing</th><th class="num">Share of stalled utility</th></tr></thead><tbody>';
+  a.desks.forEach(function(d){
+    dh += '<tr><td><b>' + esc(d.manager) + '</b></td><td class="num">' + fmtInt(d.schemes) + '</td><td class="num">' + fmtInt(d.units) + '</td><td class="num">' + fmtInt(d.open) + '</td><td class="num ' + (d.stalled?'neg':'') + '">' + fmtInt(d.stalled) + '</td><td class="num">' + fmtInt(d.utilStalled) + '</td><td class="num">' + fmtPct(a.counts.utilStalled ? d.utilStalled/a.counts.utilStalled*100 : null) + '</td></tr>';
+  });
+  dh += '</tbody>';
+  el("tblDesk").innerHTML = dh;
+
+  var ch = '<thead><tr><th>Contractor</th><th class="num">Jobs quoted</th><th class="num">Quoted</th><th class="num">Billed</th><th class="num">Difference</th><th class="num">Over quote</th><th class="num">Jobs over quote</th><th>Largest single overrun</th></tr></thead><tbody>';
+  a.contractors.forEach(function(c){
+    ch += '<tr><td><b>' + esc(c.contractor.replace(/_/g," ")) + '</b></td><td class="num">' + fmtInt(c.jobs) + '</td><td class="num">' + fmtR0(c.quoted) + '</td><td class="num">' + fmtR0(c.billed) + '</td><td class="num ' + (c.overrunValue>0?"neg":"pos") + '">' + fmtR0(c.overrunValue) + '</td><td class="num">' + fmtPct(c.overrunPct) + '</td><td class="num">' + fmtInt(c.overJobs) + '</td><td>' + (c.worst ? fmtR0(c.worst.over) + " on " + esc(c.worst.id) : "—") + '</td></tr>';
+  });
+  ch += '</tbody>';
+  el("tblContractor").innerHTML = ch;
+
+  var wh = '<thead><tr><th>Scheme</th><th>Suburb</th><th>Manager</th><th class="num">Bulk water cost</th><th class="num">Recovered</th><th class="num">Gap</th><th class="num">Gap per month</th><th class="num">60-day arrears</th><th class="num">Levy collection</th></tr></thead><tbody>';
+  a.water.slice(0,12).forEach(function(w){
+    wh += '<tr><td><b>' + esc(w.name) + '</b></td><td>' + esc(w.suburb) + '</td><td>' + esc(w.manager) + '</td><td class="num">' + fmtR0(w.cost) + '</td><td class="num">' + fmtR0(w.recovered) + '</td><td class="num ' + (w.gap>0?"neg":"pos") + '">' + fmtR0(w.gap) + '</td><td class="num">' + fmtR0(w.gapPerMonth) + '</td><td class="num">' + fmtR0(w.arrears) + '</td><td class="num">' + fmtPct(w.collectionPct) + '</td></tr>';
+  });
+  wh += '</tbody>';
+  el("tblWater").innerHTML = wh;
+
+  var xh = '<thead><tr><th>Scheme</th><th>Suburb</th><th>Manager</th><th>AGM</th><th class="num">Flags</th><th>Why</th></tr></thead><tbody>';
+  a.watch.forEach(function(x){
+    xh += '<tr><td><b>' + esc(x.scheme.name) + '</b></td><td>' + esc(x.scheme.suburb) + '</td><td>' + esc(x.scheme.manager) + '</td><td>' + esc(x.scheme.agm || "—") + '</td><td class="num neg">' + fmtInt(x.flags) + '</td><td>' + esc(x.flagList.join("; ")) + '</td></tr>';
+  });
+  if (!a.watch.length) xh += '<tr><td colspan="6" class="muted">No scheme carries two or more flags.</td></tr>';
+  xh += '</tbody>';
+  el("tblWatch").innerHTML = xh;
+
+  el("checks").innerHTML = a.checks.map(function(c){
+    var sym = c.s==="ok" ? "✓" : "!";
+    return '<li><span class="tick ' + c.s + '">' + sym + '</span><span>' + esc(c.t) + '</span></li>';
+  }).join("");
+
+  el("chartDesk").innerHTML = barChart(a.desks.map(function(d){ return {label:d.manager, value:d.stalled, text:fmtInt(d.stalled)}; }),
+    {label:"Tickets older than 14 days, by portfolio manager", color:"var(--accent)"});
+
+  el("chartWater").innerHTML = barChart(a.water.slice(0,8).map(function(w){ return {label:w.name.slice(0,24), value:w.gap, text:fmtR0(w.gap)}; }),
+    {label:"Water cost not recovered, by scheme", color:"var(--accent)"});
+}
+
+function recompute(){
+  var m = STATE.model;
+  if (m.errors && m.errors.length){
+    el("kpis").innerHTML = '<div class="kpi alert" style="grid-column:1/-1"><div class="k">Cannot read the files</div><div class="v" style="font-size:16px">' + esc(m.errors.join(" ")) + '</div></div>';
+    return;
+  }
+  var a = analyse(m);
+  STATE.analysis = a;
+  el("asAt").textContent = a.asAt ? ("Records to " + prettyDate(a.asAt)) : "No dates found";
+  renderKpis(a); renderTables(a); renderQuestion(STATE.question);
+}
+
+var FIELD_ID = {schemes:"schemes", tickets:"tickets", levies:"levies"};
+function setFieldState(key, state, msg){
+  var f = el("f-" + (FIELD_ID[key] || key));
+  f.className = "field" + (state ? " " + state : "");
+  f.querySelector(".state").textContent = msg;
+}
+function loadFiles(){
+  var files = {schemes:null, tickets:null, levies:null};
+  var pending = 0;
+  [["schemes","in-schemes"],["tickets","in-tickets"],["levies","in-levies"]].forEach(function(pair){
+    var key = pair[0], input = el(pair[1]);
+    var file = input.files && input.files[0];
+    if (!file) return;
+    pending++;
+    var reader = new FileReader();
+    reader.onload = function(){
+      files[key] = String(reader.result);
+      var t = parseCSV(files[key]);
+      var miss = checkColumns(t, SPEC[key]);
+      if (miss.length) setFieldState(key, "err", "Missing columns: " + miss.join(", "));
+      else setFieldState(key, "ok", fmtInt(t.rows.length) + " rows read");
+      pending--;
+      if (pending===0) apply();
+    };
+    reader.onerror = function(){ setFieldState(key, "err", "Could not read the file"); pending--; };
+    reader.readAsText(file);
+  });
+  function apply(){
+    STATE.model = buildModel({
+      schemes: files.schemes || SAMPLE.schemes,
+      tickets: files.tickets || SAMPLE.tickets,
+      levies: files.levies || SAMPLE.levies
+    });
+    var loaded = ["schemes","tickets","levies"].filter(function(k){ return !!files[k]; });
+    if (loaded.length===3){
+      el("dataBadgeText").textContent = "Your exports · read in this browser";
+      el("dataBadge").style.background = "#86efac";
+      el("dataBadge").style.color = "#06381c";
+      el("sourceNote").textContent = "Showing your three exports. Nothing was uploaded or stored.";
+    } else if (loaded.length){
+      el("dataBadgeText").textContent = "Mixed: " + loaded.length + " of 3 files loaded";
+      el("sourceNote").textContent = "Files you loaded: " + loaded.join(", ") + ". The rest is still the fictional sample.";
+    }
+    recompute();
+  }
+}
+
+function useSample(){
+  STATE.model = buildModel(SAMPLE);
+  STATE.question = 0;
+  el("dataBadgeText").textContent = "Demo workspace · fictional data";
+  el("dataBadge").style.background = "#fbbf24";
+  el("dataBadge").style.color = "#3b2a00";
+  el("sourceNote").textContent = "Showing the built-in sample: three CSV exports, six months, fictional.";
+  ["schemes","tickets","levies"].forEach(function(k){ el("in-"+k).value = ""; setFieldState(k, "", "Not loaded — using sample"); });
+  recompute();
+}
+
+(function boot(){
+  var chips = el("chips");
+  QUESTIONS.forEach(function(q,i){
+    var b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.textContent = q.q;
+    b.setAttribute("aria-pressed", i===0 ? "true":"false");
+    b.addEventListener("click", function(){ STATE.question = i; renderQuestion(i); });
+    chips.appendChild(b);
+  });
+  el("btnUpload").addEventListener("click", function(){
+    var card = el("uploadCard");
+    card.classList.toggle("hidden");
+    if (!card.classList.contains("hidden")) card.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  el("btnSample").addEventListener("click", useSample);
+  ["in-schemes","in-tickets","in-levies"].forEach(function(id){ el(id).addEventListener("change", loadFiles); });
+  STATE.model = buildModel(SAMPLE);
+  recompute();
+})();
+
+</script>
+</body>
+</html>
